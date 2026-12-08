@@ -1,0 +1,4179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EL DABAA STUDENTS HUB | منصة طلاب مدرسة الضبعة النووية</title>
+  <meta name="description" content="المكتبة الرقمية المركزية لطلاب المدرسة الفنية المتقدمة لتكنولوجيا الطاقة النووية بالضبعة - كتب، مذكرات، محاضرات، وامتحانات PDF لجميع الصفوف من الأول إلى الخامس." />
+  <meta name="keywords" content="مدرسة الضبعة النووية, EL DABAA STUDENTS HUB, الطاقة النووية, ملفات PDF الضبعة, مذكرات الضبعة النووية, امتحانات الضبعة النووية, اللغة الروسية" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="EL DABAA STUDENTS HUB | منصة طلاب مدرسة الضبعة النووية" />
+  <meta property="og:description" content="تصفح وحمّل الكتب الدراسية والمذكرات والمحاضرات والامتحانات بصيغة PDF لطلاب مدرسة الضبعة النووية." />
+  <meta property="og:type" content="website" />
+  
+  <!-- الخطوط العربية: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- أيقونات FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- مكتبة Supabase الرسمية -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- مكتبة QRCode.js لتوليد رمز QR الحقيقي -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- ملف التصميم الأساسي -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+    /* ==========================================================================
+   EL DABAA STUDENTS HUB - FUTURISTIC NUCLEAR THEME STYLESHEET
+   Colors: Dark Navy (#050a18, #0b132b), Electric Blue (#0066ff, #00a8ff), Cyan (#00f5d4)
+   Direction: RTL (Arabic)
+   ========================================================================== */
+
+:root {
+  --bg-deep: #050914;
+  --bg-navy: #0a1124;
+  --bg-card: rgba(14, 23, 48, 0.78);
+  --bg-card-hover: rgba(20, 34, 70, 0.92);
+  --electric-blue: #0066ff;
+  --sky-blue: #00a8ff;
+  --nuclear-cyan: #00f5d4;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-glow: rgba(0, 168, 255, 0.22);
+  --border-cyan: rgba(0, 245, 212, 0.45);
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-neon: 0 0 25px rgba(0, 168, 255, 0.25);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== الخلفية النووية المتحركة ==================== */
+.nuclear-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 10%, #0d1b3e 0%, var(--bg-deep) 70%);
+  overflow: hidden;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(0, 168, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 168, 255, 0.05) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.35;
+  animation: floatOrb 14s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--electric-blue);
+  top: -100px;
+  right: -80px;
+}
+
+.orb-2 {
+  width: 350px;
+  height: 350px;
+  background: var(--nuclear-cyan);
+  bottom: 10%;
+  left: -100px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 280px;
+  height: 280px;
+  background: #3b82f6;
+  top: 45%;
+  right: 35%;
+  opacity: 0.18;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-30px, 40px) scale(1.12); }
+}
+
+/* ==================== أدوات مساعدة عامة ==================== */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.text-cyan {
+  color: var(--nuclear-cyan);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, var(--sky-blue) 50%, var(--nuclear-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==================== شريط سهم الرجوع في الصفحات الداخلية ==================== */
+.back-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.back-btn {
+  background: rgba(14, 23, 48, 0.88);
+  border: 1px solid var(--border-glow);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition);
+}
+
+.back-btn:hover {
+  border-color: var(--nuclear-cyan);
+  color: var(--nuclear-cyan);
+  transform: translateX(3px);
+  box-shadow: 0 0 16px rgba(0, 245, 212, 0.2);
+}
+
+.breadcrumb-current {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* ==================== شريط الإعلانات العلوية ==================== */
+.announcements-bar {
+  background: linear-gradient(90deg, rgba(0, 102, 255, 0.25), rgba(0, 245, 212, 0.18));
+  border-bottom: 1px solid var(--border-cyan);
+  padding: 0.55rem 0;
+  font-size: 0.92rem;
+}
+
+.announcements-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.announcement-badge {
+  background: var(--nuclear-cyan);
+  color: #04101f;
+  font-weight: 800;
+  padding: 0.2rem 0.75rem;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.announcement-ticker {
+  color: #ffffff;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== شريط التنقل (Navbar) ==================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6, 11, 25, 0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-glow);
+  padding: 0.85rem 0;
+}
+
+.navbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.atom-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 168, 255, 0.12);
+  border: 1px solid var(--border-cyan);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-neon);
+}
+
+.atom-svg {
+  width: 34px;
+  height: 34px;
+  animation: spinSlow 18s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-weight: 900;
+  font-size: 1.18rem;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 0.78rem;
+  color: var(--nuclear-cyan);
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  color: #ffffff;
+  background: rgba(0, 168, 255, 0.15);
+  border-color: var(--border-glow);
+}
+
+.nav-btn.active {
+  border-color: var(--nuclear-cyan);
+  box-shadow: 0 0 15px rgba(0, 245, 212, 0.2);
+}
+
+.admin-nav-btn {
+  background: rgba(0, 102, 255, 0.16);
+  border-color: rgba(0, 168, 255, 0.35);
+  color: var(--sky-blue);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.db-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 50px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border-glow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.db-status-badge:hover {
+  border-color: var(--nuclear-cyan);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--nuclear-cyan);
+  box-shadow: 0 0 8px var(--nuclear-cyan);
+}
+
+.mobile-menu-toggle {
+  display: none;
+  background: rgba(0, 168, 255, 0.15);
+  border: 1px solid var(--border-glow);
+  color: #ffffff;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ==================== الأزرار (Buttons) ==================== */
+.btn {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.68rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--electric-blue), var(--sky-blue));
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 102, 255, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 168, 255, 0.6);
+}
+
+.btn-outline {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: var(--border-glow);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--nuclear-cyan);
+  background: rgba(0, 245, 212, 0.1);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn-lg {
+  padding: 0.9rem 1.8rem;
+  font-size: 1.05rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ==================== تبديل الصفحات (Views) ==================== */
+.main-wrapper {
+  flex: 1;
+}
+
+.view-section {
+  display: none;
+  animation: fadeInView 0.35s ease-out;
+}
+
+.view-section.active {
+  display: block;
+}
+
+@keyframes fadeInView {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== قسم الواجهة الترحيبية (Hero Section) ==================== */
+.hero-section {
+  padding: 3.5rem 0 2.5rem;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.nuclear-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(0, 245, 212, 0.1);
+  border: 1px solid var(--border-cyan);
+  color: var(--nuclear-cyan);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+
+.hero-title {
+  font-size: 2.65rem;
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.hero-description {
+  color: var(--text-secondary);
+  font-size: 1.08rem;
+  margin-bottom: 1.75rem;
+  max-width: 680px;
+}
+
+.hero-search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(11, 19, 43, 0.9);
+  border: 1.5px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 0.45rem 0.55rem 0.45rem 0.45rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2rem;
+  transition: var(--transition);
+}
+
+.hero-search-box:focus-within {
+  border-color: var(--nuclear-cyan);
+  box-shadow: 0 0 25px rgba(0, 245, 212, 0.25);
+}
+
+.search-icon {
+  color: var(--sky-blue);
+  font-size: 1.2rem;
+  margin: 0 0.85rem;
+}
+
+.hero-search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+/* إحصائيات المنصة */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  backdrop-filter: blur(12px);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(0, 168, 255, 0.14);
+  color: var(--nuclear-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* المجسم النووي في الهيرو */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reactor-core {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reactor-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 245, 212, 0.35);
+}
+
+.ring-1 {
+  width: 100%;
+  height: 100%;
+  animation: spinSlow 24s linear infinite;
+}
+
+.ring-2 {
+  width: 78%;
+  height: 78%;
+  border-style: solid;
+  border-color: rgba(0, 168, 255, 0.4);
+  border-top-color: var(--nuclear-cyan);
+  animation: spinSlow 14s linear infinite reverse;
+}
+
+.ring-3 {
+  width: 56%;
+  height: 56%;
+  border: 2px dotted var(--sky-blue);
+  animation: spinSlow 10s linear infinite;
+}
+
+.reactor-center {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 245, 212, 0.25) 0%, rgba(10, 17, 36, 0.95) 75%);
+  border: 2px solid var(--nuclear-cyan);
+  box-shadow: 0 0 40px rgba(0, 245, 212, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.reactor-center i {
+  font-size: 2.2rem;
+  color: var(--nuclear-cyan);
+  margin-bottom: 0.2rem;
+}
+
+.reactor-center span {
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.reactor-center small {
+  font-size: 0.65rem;
+  color: var(--sky-blue);
+}
+
+/* ==================== الأقسام والبطاقات ==================== */
+.section-block {
+  padding: 2.2rem 1.25rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.section-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-title i {
+  color: var(--sky-blue);
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+/* بطاقات الصفوف الدراسية الخمسة */
+.grades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.grade-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.grade-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--electric-blue), var(--nuclear-cyan));
+}
+
+.grade-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--nuclear-cyan);
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-neon);
+}
+
+.grade-number-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(0, 168, 255, 0.16);
+  color: var(--nuclear-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.grade-card h3 {
+  font-size: 1.22rem;
+  margin-bottom: 0.35rem;
+}
+
+.grade-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.grade-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: var(--sky-blue);
+  font-weight: 700;
+}
+
+/* شبكة المواد الدراسية */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.subject-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.subject-card:hover {
+  border-color: var(--nuclear-cyan);
+  transform: translateY(-3px);
+  background: var(--bg-card-hover);
+}
+
+.subject-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.25), rgba(0, 245, 212, 0.15));
+  color: var(--nuclear-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.subject-info h4 {
+  font-size: 1rem;
+  margin-bottom: 0.15rem;
+}
+
+.subject-info span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ==================== بطاقات ملفات PDF ==================== */
+.files-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.35rem;
+}
+
+.file-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  position: relative;
+  backdrop-filter: blur(14px);
+}
+
+.file-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--sky-blue);
+  box-shadow: var(--shadow-neon);
+}
+
+.file-card.featured-file {
+  border-color: rgba(0, 245, 212, 0.55);
+}
+
+.file-card-top {
+  padding: 1.25rem 1.25rem 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.file-thumb {
+  width: 56px;
+  height: 68px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(0, 102, 255, 0.22), rgba(0, 245, 212, 0.15));
+  border: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.file-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.file-thumb i {
+  font-size: 1.65rem;
+  color: #ff4d4f;
+}
+
+.file-thumb span {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.file-head-info {
+  flex: 1;
+}
+
+.file-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 50px;
+}
+
+.badge-grade {
+  background: rgba(0, 102, 255, 0.22);
+  color: #93c5fd;
+  border: 1px solid rgba(0, 102, 255, 0.4);
+}
+
+.badge-subject {
+  background: rgba(0, 245, 212, 0.14);
+  color: var(--nuclear-cyan);
+}
+
+.badge-type {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+}
+
+.badge-featured {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #0f172a;
+}
+
+.file-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.file-desc {
+  padding: 0 1.25rem;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.file-meta-bar {
+  padding: 0.65rem 1.25rem;
+  background: rgba(6, 11, 25, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.file-meta-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.file-actions {
+  padding: 0.95rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+/* ==================== صفحة المكتبة والفلاتر ==================== */
+.library-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filter-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sky-blue);
+}
+
+.filter-group input,
+.filter-group select,
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(6, 11, 25, 0.85);
+  border: 1px solid var(--border-glow);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: var(--transition);
+}
+
+.filter-group input:focus,
+.filter-group select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--nuclear-cyan);
+  box-shadow: 0 0 12px rgba(0, 245, 212, 0.2);
+}
+
+.quick-grade-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.grade-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.grade-pill.active,
+.grade-pill:hover {
+  background: linear-gradient(135deg, var(--electric-blue), var(--sky-blue));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.results-meta {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--nuclear-cyan);
+  font-weight: 700;
+}
+
+/* ==================== لوحة تحكم المسؤول (Admin Dashboard) ==================== */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+}
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.login-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 0.85rem;
+  border-radius: 18px;
+  background: rgba(0, 168, 255, 0.15);
+  border: 1px solid var(--border-cyan);
+  color: var(--nuclear-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+}
+
+.password-input-wrapper {
+  position: relative;
+}
+
+.toggle-pwd-btn {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.login-footer {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-glow);
+  text-align: center;
+}
+
+.admin-header-card {
+  background: linear-gradient(135deg, rgba(14, 23, 48, 0.95), rgba(0, 102, 255, 0.2));
+  border: 1px solid var(--border-cyan);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-badge {
+  font-size: 0.78rem;
+  color: var(--nuclear-cyan);
+  font-weight: 700;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-tab {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-tab.active,
+.admin-tab:hover {
+  background: linear-gradient(135deg, var(--electric-blue), var(--sky-blue));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.admin-tab-content {
+  display: none;
+}
+
+.admin-tab-content.active {
+  display: block;
+}
+
+.form-grid-2,
+.admin-grid-2,
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.file-drop-zone {
+  border: 2px dashed var(--border-glow);
+  border-radius: var(--radius-md);
+  padding: 1.6rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(6, 11, 25, 0.55);
+  transition: var(--transition);
+}
+
+.file-drop-zone:hover {
+  border-color: var(--nuclear-cyan);
+  background: rgba(0, 245, 212, 0.06);
+}
+
+.mobile-pick-row {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: center;
+}
+
+.drop-icon {
+  font-size: 2.1rem;
+  color: var(--sky-blue);
+  margin-bottom: 0.5rem;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.custom-checkbox input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--nuclear-cyan);
+}
+
+/* شريط التقدم */
+.upload-progress-wrapper {
+  margin-bottom: 1.2rem;
+  background: rgba(6, 11, 25, 0.8);
+  padding: 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-cyan);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--electric-blue), var(--nuclear-cyan));
+  transition: width 0.3s ease;
+}
+
+/* جدول إدارة الملفات */
+.card-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-table-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.admin-table-actions input {
+  background: rgba(6, 11, 25, 0.85);
+  border: 1px solid var(--border-glow);
+  color: #ffffff;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.85rem;
+  text-align: right;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.admin-table th {
+  background: rgba(6, 11, 25, 0.7);
+  color: var(--nuclear-cyan);
+  font-weight: 800;
+}
+
+.table-actions-btns {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-glow);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.icon-btn:hover {
+  border-color: var(--nuclear-cyan);
+  color: var(--nuclear-cyan);
+}
+
+.icon-btn.delete-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.admin-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.admin-list-item {
+  background: rgba(6, 11, 25, 0.65);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ==================== بوابة QR Code ==================== */
+.qr-station-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.input-with-btn {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.qr-actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.qr-poster-card {
+  background: #ffffff;
+  color: #060b19;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 245, 212, 0.25);
+  border: 3px solid var(--sky-blue);
+}
+
+.qr-poster-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.qr-poster-header strong {
+  font-size: 1.2rem;
+  color: #050a18;
+}
+
+.qr-poster-header span {
+  font-size: 0.85rem;
+  color: #0066ff;
+  font-weight: 700;
+}
+
+.qrcode-canvas-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 12px;
+  margin: 0 auto 1rem;
+}
+
+.qrcode-canvas-box img,
+.qrcode-canvas-box canvas {
+  max-width: 220px;
+  height: auto;
+}
+
+.qr-poster-footer p {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.qr-poster-footer small {
+  font-size: 0.72rem;
+  color: #64748b;
+  word-break: break-all;
+}
+
+/* ==================== أيقونة WhatsApp الثابتة ==================== */
+.whatsapp-float-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 220;
+  height: 56px;
+  padding: 0 1.15rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  transition: var(--transition);
+}
+
+.whatsapp-float-btn i {
+  font-size: 1.55rem;
+}
+
+.whatsapp-float-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 32px rgba(34, 197, 94, 0.65);
+}
+
+/* ==================== النوافذ المنبثقة (Modals) ==================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-container {
+  background: var(--bg-navy);
+  border: 1px solid var(--border-cyan);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 600px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.pdf-modal-container {
+  max-width: 1050px;
+  height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 1rem 1.35rem;
+  background: rgba(6, 11, 25, 0.9);
+  border-bottom: 1px solid var(--border-glow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pdf-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.modal-close-btn {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.pdf-viewer-body {
+  flex: 1;
+  background: #0f172a;
+  position: relative;
+}
+
+.pdf-viewer-body iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.modal-footer-btns {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ==================== التنبيهات والإشعارات ==================== */
+.alert-box {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.alert-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.alert-warning {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}
+
+.alert-info {
+  background: rgba(0, 168, 255, 0.14);
+  border: 1px solid var(--border-glow);
+  color: #bae6fd;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.toast {
+  background: rgba(10, 17, 36, 0.95);
+  border-right: 4px solid var(--nuclear-cyan);
+  border-top: 1px solid var(--border-glow);
+  border-left: 1px solid var(--border-glow);
+  border-bottom: 1px solid var(--border-glow);
+  color: #ffffff;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  animation: slideInToast 0.3s ease-out;
+}
+
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ==================== عن المنصة و404 والفوتر ==================== */
+.about-features {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.feature-item i {
+  font-size: 1.35rem;
+  margin-top: 0.25rem;
+}
+
+.center-404 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 65vh;
+}
+
+.card-404 {
+  text-align: center;
+  max-width: 500px;
+}
+
+.icon-404 {
+  font-size: 4rem;
+  color: var(--nuclear-cyan);
+}
+
+.card-404 h1 {
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--sky-blue);
+}
+
+.empty-state-box {
+  grid-column: 1 / -1;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.empty-state-box i {
+  font-size: 3rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.footer {
+  background: rgba(4, 8, 18, 0.95);
+  border-top: 1px solid var(--border-glow);
+  padding: 3rem 0 1.5rem;
+  margin-top: 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-links ul {
+  list-style: none;
+  margin-top: 0.75rem;
+}
+
+.footer-links li {
+  margin-bottom: 0.45rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--nuclear-cyan);
+}
+
+.footer-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.footer-pills span {
+  background: rgba(0, 168, 255, 0.12);
+  border: 1px solid var(--border-glow);
+  padding: 0.3rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==================== التجاوب مع الموبايل والتابلت (Responsive) ==================== */
+@media (max-width: 992px) {
+  .hero-grid,
+  .filter-panel,
+  .form-grid-2,
+  .admin-grid-2,
+  .about-grid,
+  .qr-station-card,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .reactor-core {
+    width: 210px;
+    height: 210px;
+  }
+
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: rgba(6, 11, 25, 0.98);
+    border-bottom: 1px solid var(--border-cyan);
+    flex-direction: column;
+    padding: 1rem;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .hero-title {
+    font-size: 1.85rem;
+  }
+
+  .hero-search-box {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .hero-search-box input,
+  .hero-search-box .btn {
+    width: 100%;
+  }
+
+  .whatsapp-float-btn {
+    bottom: 16px;
+    right: 16px;
+    height: 50px;
+    padding: 0 0.95rem;
+    font-size: 0.82rem;
+  }
+}
+
+</style>
+<body>
+
+  <!-- الخلفية النووية التفاعلية -->
+  <div class="nuclear-bg">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- شريط التنبيهات والإعلانات العاجلة للطلاب -->
+  <div id="announcements-bar" class="announcements-bar hidden">
+    <div class="container announcements-inner">
+      <div class="announcement-badge">
+        <i class="fa-solid fa-radiation fa-spin-pulse"></i>
+        <span>تنبيه هام</span>
+      </div>
+      <div id="announcement-ticker" class="announcement-ticker"></div>
+    </div>
+  </div>
+
+  <!-- شريط التنقل العلوي (Navbar) -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <!-- الشعار والهوية -->
+      <a href="#" class="brand-logo" onclick="switchView('home'); return false;">
+        <div class="atom-icon-wrapper">
+          <svg class="atom-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="8" fill="#00f5d4" />
+            <ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00a8ff" stroke-width="3" transform="rotate(0 50 50)" />
+            <ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00f5d4" stroke-width="3" transform="rotate(60 50 50)" />
+            <ellipse cx="50" cy="50" rx="42" ry="16" stroke="#0066ff" stroke-width="3" transform="rotate(120 50 50)" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">EL DABAA STUDENTS HUB</span>
+          <span class="brand-subtitle">منصة طلاب مدرسة الضبعة النووية</span>
+        </div>
+      </a>
+
+      <!-- روابط التنقل -->
+      <nav class="nav-links" id="nav-links">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">
+          <i class="fa-solid fa-house-laptop"></i> الرئيسية
+        </button>
+        <button class="nav-btn" data-view="library" onclick="switchView('library')">
+          <i class="fa-solid fa-layer-group"></i> مكتبة الملفات
+        </button>
+        <button class="nav-btn" data-view="about" onclick="switchView('about')">
+          <i class="fa-solid fa-circle-info"></i> عن المنصة
+        </button>
+        <button class="nav-btn admin-nav-btn" data-view="admin" onclick="handleAdminNavClick()">
+          <i class="fa-solid fa-user-shield"></i> <span id="admin-nav-label">لوحة المسؤول</span>
+        </button>
+      </nav>
+
+      <!-- حالة الاتصال وزر القائمة للموبايل -->
+      <div class="nav-actions">
+        <div id="db-status-badge" class="db-status-badge" title="حالة قاعدة البيانات" onclick="openCloudConfigModal()">
+          <span class="status-dot"></span>
+          <span id="db-status-text">جاري الفحص...</span>
+        </div>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="القائمة">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-wrapper">
+
+    <!-- ==================== 1. الصفحة الرئيسية (HOME VIEW) ==================== -->
+    <section id="view-home" class="view-section active">
+      
+      <!-- قسم الواجهة الترحيبية (Hero Section) -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-text-box">
+            <div class="nuclear-pill">
+              <i class="fa-solid fa-atom"></i>
+              <span>المدرسة الفنية المتقدمة لتكنولوجيا الطاقة النووية بالضبعة</span>
+            </div>
+            <h1 class="hero-title">
+              مرحبًا بك في منصة طلاب <span class="gradient-text">مدرسة الضبعة النووية</span>
+            </h1>
+            <p class="hero-description">
+              المكتبة الرقمية المركزية لجميع الكتب الدراسية، المذكرات، المحاضرات الهندسية، المراجعات، والامتحانات السابقة بصيغة PDF لجميع الصفوف من الأول إلى الخامس.
+            </p>
+
+            <!-- شريط البحث السريع -->
+            <div class="hero-search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input 
+                type="text" 
+                id="hero-search-input" 
+                placeholder="ابحث باسم الملف، المادة، أو الصف الدراسي (مثال: فيزياء نووية، الصف الثالث)..." 
+                autocomplete="off"
+              />
+              <button class="btn btn-primary" onclick="triggerHeroSearch()">
+                بحث سريع <i class="fa-solid fa-arrow-left"></i>
+              </button>
+            </div>
+
+            <!-- إحصائيات المنصة الحية -->
+            <div class="stats-bar">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                <div class="stat-info">
+                  <span class="stat-number" id="stat-total-files">0</span>
+                  <span class="stat-label">ملف PDF متاح</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                <div class="stat-info">
+                  <span class="stat-number" id="stat-total-subjects">0</span>
+                  <span class="stat-label">مادة تخصصية وعامة</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                <div class="stat-info">
+                  <span class="stat-number" id="stat-total-downloads">0</span>
+                  <span class="stat-label">إجمالي التحميلات</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="stat-info">
+                  <span class="stat-number">5</span>
+                  <span class="stat-label">صفوف دراسية</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- المجسم النووي الهولوغرامي -->
+          <div class="hero-visual">
+            <div class="reactor-core">
+              <div class="reactor-ring ring-1"></div>
+              <div class="reactor-ring ring-2"></div>
+              <div class="reactor-ring ring-3"></div>
+              <div class="reactor-center">
+                <i class="fa-solid fa-atom"></i>
+                <span>EL DABAA</span>
+                <small>NUCLEAR HUB</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم بطاقات الصفوف الدراسية (من الصف الأول إلى الخامس) -->
+      <div class="section-block container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> الصفوف الدراسية</h2>
+            <p class="section-subtitle">اختر صفك الدراسي للوصول الفوري إلى جميع المواد والمذكرات الخاصة بك</p>
+          </div>
+        </div>
+        <div class="grades-grid" id="home-grades-grid">
+          <!-- يتم توليدها ديناميكيًا عبر JavaScript -->
+        </div>
+      </div>
+
+      <!-- قسم أقسام المواد الدراسية -->
+      <div class="section-block container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><i class="fa-solid fa-microchip"></i> أقسام المواد الدراسية</h2>
+            <p class="section-subtitle">تصفح الملفات حسب المادة العلمية أو التخصص الفني النووي</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="switchView('library')">
+            عرض كافة المواد <i class="fa-solid fa-angle-left"></i>
+          </button>
+        </div>
+        <div class="subjects-grid" id="home-subjects-grid">
+          <!-- يتم توليدها ديناميكيًا -->
+        </div>
+      </div>
+
+      <!-- قسم الملفات المميزة والهامة -->
+      <div class="section-block container" id="featured-section-wrapper">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><i class="fa-solid fa-star text-cyan"></i> ملفات مميزة وهامة</h2>
+            <p class="section-subtitle">ملفات ومراجعات أوصت بها إدارة المنصة للطلاب</p>
+          </div>
+        </div>
+        <div class="files-grid" id="home-featured-files"></div>
+      </div>
+
+      <!-- قسم أحدث الملفات المضافة -->
+      <div class="section-block container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> أحدث الملفات المضافة</h2>
+            <p class="section-subtitle">آخر المذكرات والكتب والامتحانات التي تم رفعها حديثًا</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="switchView('library')">
+            المكتبة الكاملة <i class="fa-solid fa-angle-left"></i>
+          </button>
+        </div>
+        <div class="files-grid" id="home-latest-files"></div>
+      </div>
+
+      <!-- قسم الملفات الأكثر تحميلًا -->
+      <div class="section-block container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><i class="fa-solid fa-fire-flame-curved"></i> الملفات الأكثر تحميلًا</h2>
+            <p class="section-subtitle">الملفات الأعلى طلبًا وتحميلًا بين طلاب مدرسة الضبعة</p>
+          </div>
+        </div>
+        <div class="files-grid" id="home-popular-files"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 2. مكتبة الملفات والبحث المتقدم (LIBRARY VIEW) ==================== -->
+    <section id="view-library" class="view-section">
+      <div class="container section-block">
+        <!-- شريط سهم الرجوع للصفحة السابقة -->
+        <div class="back-nav-bar">
+          <button type="button" class="back-btn" onclick="goBackView()">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>رجوع</span>
+          </button>
+          <span class="breadcrumb-current">مكتبة الملفات المركزية</span>
+        </div>
+
+        <div class="library-header-card">
+          <div>
+            <h1 class="page-title"><i class="fa-solid fa-book-bookmark"></i> مكتبة الملفات المركزية</h1>
+            <p class="page-subtitle">ابحث وفلتر الملفات حسب الصف الدراسي، المادة، أو نوع الملف مع إمكانية المعاينة المباشرة والتحميل</p>
+          </div>
+          <button class="btn btn-outline" onclick="resetLibraryFilters()">
+            <i class="fa-solid fa-rotate-right"></i> إعادة ضبط الفلاتر
+          </button>
+        </div>
+
+        <!-- لوحة الفلترة والبحث الذكي -->
+        <div class="filter-panel">
+          <div class="filter-group search-filter-group">
+            <label for="library-search"><i class="fa-solid fa-magnifying-glass"></i> البحث في المكتبة</label>
+            <input 
+              type="text" 
+              id="library-search" 
+              placeholder="اكتب اسم الملف أو الوصف أو المادة..." 
+              oninput="renderLibraryFiles()"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-grade"><i class="fa-solid fa-graduation-cap"></i> الصف الدراسي</label>
+            <select id="filter-grade" onchange="renderLibraryFiles()">
+              <option value="all">جميع الصفوف (الأول - الخامس)</option>
+              <option value="الصف الأول">الصف الأول</option>
+              <option value="الصف الثاني">الصف الثاني</option>
+              <option value="الصف الثالث">الصف الثالث</option>
+              <option value="الصف الرابع">الصف الرابع</option>
+              <option value="الصف الخامس">الصف الخامس</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-subject"><i class="fa-solid fa-atom"></i> المادة الدراسية</label>
+            <select id="filter-subject" onchange="renderLibraryFiles()">
+              <option value="all">جميع المواد الدراسية</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-type"><i class="fa-solid fa-folder-tree"></i> نوع الملف</label>
+            <select id="filter-type" onchange="renderLibraryFiles()">
+              <option value="all">جميع الأنواع</option>
+              <option value="كتب">كتب دراسية</option>
+              <option value="مذكرات">مذكرات</option>
+              <option value="ملخصات">ملخصات</option>
+              <option value="محاضرات">محاضرات</option>
+              <option value="امتحانات">امتحانات سابقة</option>
+              <option value="مراجعات">مراجعات نهائية</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-sort"><i class="fa-solid fa-arrow-down-wide-short"></i> الترتيب حسب</label>
+            <select id="filter-sort" onchange="renderLibraryFiles()">
+              <option value="newest">الأحدث إضافة</option>
+              <option value="popular">الأكثر تحميلًا</option>
+              <option value="featured">الملفات المميزة أولًا</option>
+              <option value="alphabetical">الترتيب الأبجدي</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- شريط أزرار الصفوف السريع داخل المكتبة -->
+        <div class="quick-grade-pills" id="library-grade-pills">
+          <button class="grade-pill active" data-grade="all" onclick="setGradeFilter('all')">الكل</button>
+          <button class="grade-pill" data-grade="الصف الأول" onclick="setGradeFilter('الصف الأول')">الصف الأول</button>
+          <button class="grade-pill" data-grade="الصف الثاني" onclick="setGradeFilter('الصف الثاني')">الصف الثاني</button>
+          <button class="grade-pill" data-grade="الصف الثالث" onclick="setGradeFilter('الصف الثالث')">الصف الثالث</button>
+          <button class="grade-pill" data-grade="الصف الرابع" onclick="setGradeFilter('الصف الرابع')">الصف الرابع</button>
+          <button class="grade-pill" data-grade="الصف الخامس" onclick="setGradeFilter('الصف الخامس')">الصف الخامس</button>
+        </div>
+
+        <!-- عداد نتائج البحث -->
+        <div class="results-meta">
+          <span id="library-results-count">جاري تحميل الملفات...</span>
+        </div>
+
+        <!-- شبكة عرض الملفات -->
+        <div class="files-grid" id="library-files-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. صفحة عن المنصة والتواصل (ABOUT VIEW) ==================== -->
+    <section id="view-about" class="view-section">
+      <div class="container section-block">
+        <!-- شريط سهم الرجوع للصفحة السابقة -->
+        <div class="back-nav-bar">
+          <button type="button" class="back-btn" onclick="goBackView()">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>رجوع</span>
+          </button>
+          <span class="breadcrumb-current">عن المنصة والتواصل</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-card">
+            <div class="nuclear-pill">
+              <i class="fa-solid fa-radiation"></i>
+              <span>رؤية المنصة التعليمية</span>
+            </div>
+            <h2>عن منصة EL DABAA STUDENTS HUB</h2>
+            <p>
+              تم تطوير هذه المنصة لتكون المرجع الرقمي الموحد لطلاب <strong>المدرسة الفنية المتقدمة لتكنولوجيا الطاقة النووية بالضبعة</strong>، بهدف توفير بيئة تعليمية عصرية تتيح الوصول الفوري إلى المقررات الدراسية، المذكرات الهندسية، التدريبات العملية، والامتحانات السابقة دون عناء البحث.
+            </p>
+            <div class="about-features">
+              <div class="feature-item">
+                <i class="fa-solid fa-bolt text-cyan"></i>
+                <div>
+                  <h4>وصول فوري بدون تعقيد</h4>
+                  <p>تصفح وحمّل أي ملف PDF مباشرة عبر الهاتف أو الكمبيوتر أو بمسح رمز QR دون الحاجة لإنشاء حساب طالب.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fa-solid fa-layer-group text-cyan"></i>
+                <div>
+                  <h4>تصنيف هرمي دقيق</h4>
+                  <p>تنظيم كامل لجميع الصفوف الخمسة، المواد الثقافية والتخصصية النووية، واللغة الروسية.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fa-solid fa-eye text-cyan"></i>
+                <div>
+                  <h4>معاينة تفاعلية داخل الموقع</h4>
+                  <p>قارئ PDF مدمج يتيح قراءة المذكرات والامتحانات مباشرة قبل تحميلها على جهازك.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- نموذج التواصل مع إدارة المنصة -->
+          <div class="glass-card contact-card">
+            <h3><i class="fa-solid fa-paper-plane"></i> تواصل مع إدارة المنصة</h3>
+            <p class="text-muted">هل لديك اقتراح أو ترغب في إرسال ملخص أو مذكرة لإضافتها للمنصة؟ راسلنا هنا:</p>
+            <form id="contact-form" onsubmit="handleContactSubmit(event)">
+              <div class="form-group">
+                <label>اسم الطالب</label>
+                <input type="text" id="contact-name" required placeholder="أدخل اسمك الثلاثي..." />
+              </div>
+              <div class="form-group">
+                <label>الصف الدراسي</label>
+                <select id="contact-grade" required>
+                  <option value="الصف الأول">الصف الأول</option>
+                  <option value="الصف الثاني">الصف الثاني</option>
+                  <option value="الصف الثالث">الصف الثالث</option>
+                  <option value="الصف الرابع">الصف الرابع</option>
+                  <option value="الصف الخامس">الصف الخامس</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>رسالتك أو طلبك</label>
+                <textarea id="contact-message" rows="4" required placeholder="اكتب اسم المذكرة المطلوبة أو ملاحظتك للإدارة..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-paper-plane"></i> إرسال الرسالة للإدارة
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. صفحة تسجيل دخول المسؤول (ADMIN LOGIN VIEW) ==================== -->
+    <section id="view-admin-login" class="view-section">
+      <div class="container section-block login-wrapper">
+        <div style="width: 100%; max-width: 460px;">
+          <!-- شريط سهم الرجوع للصفحة السابقة -->
+          <div class="back-nav-bar">
+            <button type="button" class="back-btn" onclick="goBackView()">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>رجوع</span>
+            </button>
+            <span class="breadcrumb-current">تسجيل دخول المسؤول</span>
+          </div>
+
+          <div class="glass-card login-card">
+            <div class="login-header">
+              <div class="login-icon">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+              <h2>بوابة المسؤول (Admin Portal)</h2>
+              <p id="login-mode-subtitle">تسجيل الدخول الآمن لإدارة الملفات والمواد الدراسية</p>
+            </div>
+
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+              <div class="form-group">
+                <label for="admin-email"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني للمسؤول</label>
+                <input type="email" id="admin-email" required placeholder="admin@eldabaa.edu.eg" autocomplete="username" />
+              </div>
+              <div class="form-group">
+                <label for="admin-password"><i class="fa-solid fa-lock"></i> كلمة المرور</label>
+                <div class="password-input-wrapper">
+                  <input type="password" id="admin-password" required placeholder="••••••••" autocomplete="current-password" />
+                  <button type="button" class="toggle-pwd-btn" onclick="togglePasswordVisibility('admin-password')">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div id="login-error-box" class="alert-box alert-error hidden"></div>
+              <div id="first-time-setup-hint" class="alert-box alert-info hidden"></div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
+                <i class="fa-solid fa-right-to-bracket"></i> دخول إلى لوحة التحكم
+              </button>
+            </form>
+
+            <div class="login-footer">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openCloudConfigModal()">
+                <i class="fa-solid fa-database"></i> إعدادات ربط قاعدة بيانات Supabase
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. لوحة تحكم المسؤول الكاملة (ADMIN DASHBOARD VIEW) ==================== -->
+    <section id="view-admin-dashboard" class="view-section">
+      <div class="container section-block">
+        <!-- شريط سهم الرجوع للصفحة السابقة -->
+        <div class="back-nav-bar">
+          <button type="button" class="back-btn" onclick="goBackView()">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>رجوع</span>
+          </button>
+          <span class="breadcrumb-current">لوحة تحكم المسؤول</span>
+        </div>
+
+        <!-- رأس لوحة التحكم -->
+        <div class="admin-header-card">
+          <div class="admin-title-box">
+            <span class="admin-badge"><i class="fa-solid fa-shield-halved"></i> صلاحيات المسؤول الكاملة</span>
+            <h1>لوحة تحكم EL DABAA HUB</h1>
+            <p id="admin-welcome-email">إدارة الملفات، المواد، الإعلانات، ورمز QR</p>
+          </div>
+          <div class="admin-header-actions">
+            <button class="btn btn-outline btn-sm" onclick="openCloudConfigModal()">
+              <i class="fa-solid fa-cloud"></i> إعدادات السحابة
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="handleAdminLogout()">
+              <i class="fa-solid fa-power-off"></i> تسجيل الخروج
+            </button>
+          </div>
+        </div>
+
+        <!-- تبويبات لوحة التحكم -->
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-tab="tab-upload" onclick="switchAdminTab('tab-upload')">
+            <i class="fa-solid fa-cloud-arrow-up"></i> رفع وتعديل ملف
+          </button>
+          <button class="admin-tab" data-tab="tab-manage-files" onclick="switchAdminTab('tab-manage-files')">
+            <i class="fa-solid fa-folder-open"></i> إدارة الملفات (<span id="admin-files-count">0</span>)
+          </button>
+          <button class="admin-tab" data-tab="tab-subjects" onclick="switchAdminTab('tab-subjects')">
+            <i class="fa-solid fa-book"></i> إدارة المواد والأقسام
+          </button>
+          <button class="admin-tab" data-tab="tab-announcements" onclick="switchAdminTab('tab-announcements')">
+            <i class="fa-solid fa-bullhorn"></i> الإعلانات والرسائل
+          </button>
+          <button class="admin-tab" data-tab="tab-qrcode" onclick="switchAdminTab('tab-qrcode')">
+            <i class="fa-solid fa-qrcode"></i> QR Code المنصة
+          </button>
+        </div>
+
+        <!-- تبويب 1: رفع أو تعديل ملف PDF -->
+        <div id="tab-upload" class="admin-tab-content active">
+          <div class="glass-card">
+            <div class="card-header-flex">
+              <h3 id="upload-form-title"><i class="fa-solid fa-file-circle-plus"></i> رفع ملف PDF جديد للمنصة</h3>
+              <button type="button" id="cancel-edit-btn" class="btn btn-outline btn-sm hidden" onclick="resetUploadForm()">
+                <i class="fa-solid fa-xmark"></i> إلغاء التعديل
+              </button>
+            </div>
+
+            <form id="admin-file-form" onsubmit="handleFileFormSubmit(event)">
+              <input type="hidden" id="edit-file-id" value="" />
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="file-title">عنوان الملف *</label>
+                  <input type="text" id="file-title" required placeholder="مثال: مذكرة الفيزياء النووية - الباب الأول" />
+                </div>
+
+                <div class="form-group">
+                  <label for="file-grade">الصف الدراسي *</label>
+                  <select id="file-grade" required>
+                    <option value="الصف الأول">الصف الأول</option>
+                    <option value="الصف الثاني">الصف الثاني</option>
+                    <option value="الصف الثالث">الصف الثالث</option>
+                    <option value="الصف الرابع">الصف الرابع</option>
+                    <option value="الصف الخامس">الصف الخامس</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="file-subject">المادة الدراسية *</label>
+                  <select id="file-subject" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="file-type">نوع / قسم الملف *</label>
+                  <select id="file-type" required>
+                    <option value="كتب">كتب دراسية</option>
+                    <option value="مذكرات">مذكرات</option>
+                    <option value="ملخصات">ملخصات</option>
+                    <option value="محاضرات">محاضرات</option>
+                    <option value="امتحانات">امتحانات سابقة</option>
+                    <option value="مراجعات">مراجعات نهائية</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="file-description">وصف الملف ومحتواه</label>
+                <textarea id="file-description" rows="3" placeholder="اكتب وصفًا مختصرًا يساعد الطالب على معرفة محتوى الملف..."></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <!-- منطقة رفع ملف PDF من الهاتف أو الكمبيوتر -->
+                <div class="form-group">
+                  <label>ملف PDF (من الهاتف أو الكمبيوتر) <span id="pdf-req-star">*</span></label>
+                  <div class="file-drop-zone" id="pdf-drop-zone" onclick="document.getElementById('pdf-file-input').click()">
+                    <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" hidden onchange="handlePdfFileSelect(event)" />
+                    <i class="fa-solid fa-file-pdf drop-icon"></i>
+                    <p id="pdf-drop-text">اضغط هنا لفتح مدير الملفات واختيار PDF من هاتفك أو جهازك</p>
+                    <small id="pdf-file-meta" class="text-cyan"></small>
+                    <div class="mobile-pick-row">
+                      <button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); document.getElementById('pdf-file-input').click();">
+                        <i class="fa-solid fa-folder-open"></i> فتح مدير الملفات (PDF)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- منطقة رفع صورة غلاف اختيارية -->
+                <div class="form-group">
+                  <label>صورة غلاف للملف (اختياري)</label>
+                  <div class="file-drop-zone cover-drop-zone" onclick="document.getElementById('cover-file-input').click()">
+                    <input type="file" id="cover-file-input" accept="image/*" hidden onchange="handleCoverFileSelect(event)" />
+                    <i class="fa-solid fa-image drop-icon"></i>
+                    <p id="cover-drop-text">اضغط لإضافة صورة غلاف مميزة للملف (اختياري)</p>
+                    <small id="cover-file-meta" class="text-cyan"></small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- خيار تمييز الملف كمهم -->
+              <div class="form-group checkbox-group">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="file-featured" />
+                  <span class="checkmark"></span>
+                  <span>وضع علامة <strong>"ملف مميز / هام للطلاب"</strong> (يظهر في قسم الملفات المميزة بالرئيسية)</span>
+                </label>
+              </div>
+
+              <!-- شريط تقدم الرفع -->
+              <div id="upload-progress-wrapper" class="upload-progress-wrapper hidden">
+                <div class="progress-info">
+                  <span id="upload-progress-status">جاري رفع الملف وحفظ البيانات...</span>
+                  <span id="upload-progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div id="upload-progress-fill" class="progress-bar-fill"></div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-file-btn">
+                <i class="fa-solid fa-cloud-arrow-up"></i> رفع وحفظ الملف في المنصة
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- تبويب 2: إدارة جميع الملفات المرفوعة -->
+        <div id="tab-manage-files" class="admin-tab-content">
+          <div class="glass-card">
+            <div class="card-header-flex">
+              <div>
+                <h3><i class="fa-solid fa-table-list"></i> سجل الملفات المرفوعة</h3>
+                <p class="text-muted">يمكنك تعديل البيانات، استبدال ملف PDF، تمييزه، أو حذفه نهائيًا</p>
+              </div>
+              <div class="admin-table-actions">
+                <input type="text" id="admin-search-files" placeholder="ابحث في الملفات..." oninput="renderAdminFilesTable()" />
+                <button class="btn btn-danger btn-sm" onclick="clearDemoFiles()" title="حذف البيانات التجريبية فقط">
+                  <i class="fa-solid fa-broom"></i> حذف البيانات التجريبية
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الملف</th>
+                    <th>الصف والمادة</th>
+                    <th>القسم</th>
+                    <th>الحجم</th>
+                    <th>التحميلات</th>
+                    <th>مميز</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-files-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 3: إدارة المواد الدراسية والأقسام -->
+        <div id="tab-subjects" class="admin-tab-content">
+          <div class="admin-grid-2">
+            <div class="glass-card">
+              <h3><i class="fa-solid fa-plus-circle"></i> إضافة مادة دراسية جديدة</h3>
+              <form id="add-subject-form" onsubmit="handleAddSubject(event)">
+                <div class="form-group">
+                  <label>اسم المادة الدراسية *</label>
+                  <input type="text" id="new-subject-name" required placeholder="مثال: الهندسة النووية وتطبيقاتها" />
+                </div>
+                <div class="form-group">
+                  <label>أيقونة المادة</label>
+                  <select id="new-subject-icon">
+                    <option value="fa-atom">ذرة / طاقة نووية (fa-atom)</option>
+                    <option value="fa-radiation">إشعاع نووي (fa-radiation)</option>
+                    <option value="fa-square-root-variable">رياضيات (fa-square-root-variable)</option>
+                    <option value="fa-flask-vial">كيمياء (fa-flask-vial)</option>
+                    <option value="fa-bolt">فيزياء وكهرباء (fa-bolt)</option>
+                    <option value="fa-language">لغات (fa-language)</option>
+                    <option value="fa-microchip">تحول رقمي وإلكترونيات (fa-microchip)</option>
+                    <option value="fa-gears">مواد عملية وميكانيكا (fa-gears)</option>
+                    <option value="fa-book">مادة عامة (fa-book)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>وصف مختصر للمادة</label>
+                  <input type="text" id="new-subject-desc" placeholder="مثال: مقرر تخصصي لطلاب قسم المفاعلات" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fa-solid fa-plus"></i> إضافة المادة إلى المنصة
+                </button>
+              </form>
+            </div>
+
+            <div class="glass-card">
+              <h3><i class="fa-solid fa-layer-group"></i> المواد الدراسية المتاحة حاليًا</h3>
+              <div id="admin-subjects-list" class="admin-items-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 4: إدارة الإعلانات والتنبيهات ورسائل الطلاب -->
+        <div id="tab-announcements" class="admin-tab-content">
+          <div class="admin-grid-2">
+            <div class="glass-card">
+              <h3><i class="fa-solid fa-bullhorn"></i> نشر إعلان أو تنبيه للطلاب</h3>
+              <p class="text-muted">يظهر الإعلان في الشريط المتحرك أعلى جميع صفحات الموقع</p>
+              <form id="add-announcement-form" onsubmit="handleAddAnnouncement(event)">
+                <div class="form-group">
+                  <label>نص الإعلان أو التنبيه *</label>
+                  <textarea id="announcement-text" rows="3" required placeholder="مثال: تم رفع مذكرات المراجعة النهائية لمادة الفيزياء واللغة الروسية للصف الثالث..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fa-solid fa-paper-plane"></i> نشر التنبيه للطلاب
+                </button>
+              </form>
+
+              <h4 class="mt-4">التنبيهات النشطة حاليًا:</h4>
+              <div id="admin-announcements-list" class="admin-items-list"></div>
+            </div>
+
+            <div class="glass-card">
+              <h3><i class="fa-solid fa-inbox"></i> رسائل واقتراحات الطلاب</h3>
+              <div id="admin-messages-list" class="admin-items-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 5: بوابة QR Code والمشاركة -->
+        <div id="tab-qrcode" class="admin-tab-content">
+          <div class="glass-card qr-station-card">
+            <div class="qr-info-side">
+              <div class="nuclear-pill">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>مشاركة سريعة لطلاب المدرسة</span>
+              </div>
+              <h3>مولد QR Code الرسمي للمنصة</h3>
+              <p>
+                بمجرد نشر الموقع على الإنترنت، يتم ربط رمز الـ QR تلقائيًا بالرابط الحقيقي للموقع. أي طالب يمسح الكود بكاميرا هاتفه سيفتح المنصة مباشرة ويتصفح ويحمل الملفات دون الحاجة لأي حساب.
+              </p>
+
+              <div id="qr-localhost-warning" class="alert-box alert-warning hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                  <strong>تنبيه هام:</strong> أنت تفتح الموقع حاليًا من رابط محلي على جهازك. لإنشاء QR Code يعمل على هواتف جميع الطلاب، يرجى وضع الرابط الحقيقي للموقع بعد نشره على الإنترنت في الحقل أدناه:
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="qr-url-input"><i class="fa-solid fa-link"></i> الرابط الدائم للمنصة على الإنترنت:</label>
+                <div class="input-with-btn">
+                  <input type="url" id="qr-url-input" placeholder="https://eldabaa-hub.netlify.app" />
+                  <button type="button" class="btn btn-primary" onclick="generatePlatformQR()">
+                    تحديث الكود
+                  </button>
+                </div>
+              </div>
+
+              <div class="qr-actions-grid">
+                <button type="button" class="btn btn-primary" onclick="downloadQRCodeAsPNG()">
+                  <i class="fa-solid fa-download"></i> تحميل بصيغة PNG
+                </button>
+                <button type="button" class="btn btn-outline" onclick="printQRCodePoster()">
+                  <i class="fa-solid fa-print"></i> طباعة ملصق للمدرسة
+                </button>
+                <button type="button" class="btn btn-outline" onclick="sharePlatformLink()">
+                  <i class="fa-solid fa-share-nodes"></i> مشاركة الرابط
+                </button>
+              </div>
+            </div>
+
+            <div class="qr-preview-side">
+              <div class="qr-poster-card" id="qr-printable-area">
+                <div class="qr-poster-header">
+                  <strong>EL DABAA STUDENTS HUB</strong>
+                  <span>منصة طلاب مدرسة الضبعة النووية</span>
+                </div>
+                <div id="qrcode-canvas-box" class="qrcode-canvas-box"></div>
+                <div class="qr-poster-footer">
+                  <p>امسح الرمز بكاميرا هاتفك للوصول الفوري لجميع الكتب والمذكرات</p>
+                  <small id="qr-displayed-url"></small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. صفحة 404 الاحترافية ==================== -->
+    <section id="view-404" class="view-section">
+      <div class="container section-block center-404">
+        <div style="width: 100%; max-width: 500px;">
+          <div class="back-nav-bar">
+            <button type="button" class="back-btn" onclick="goBackView()">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>رجوع</span>
+            </button>
+            <span class="breadcrumb-current">صفحة غير موجودة</span>
+          </div>
+
+          <div class="glass-card card-404">
+            <div class="icon-404"><i class="fa-solid fa-radiation"></i></div>
+            <h1>404</h1>
+            <h2>خارج نطاق المفاعل النووي!</h2>
+            <p>الصفحة أو المسار الذي تبحث عنه غير موجود أو تم نقله إلى قسم آخر.</p>
+            <button class="btn btn-primary" onclick="switchView('home')">
+              <i class="fa-solid fa-house"></i> العودة إلى الصفحة الرئيسية
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== أيقونة WhatsApp الثابتة للتواصل ==================== -->
+  <a
+    id="whatsapp-floating-btn"
+    class="whatsapp-float-btn"
+    href="https://wa.me/201284328461?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A8%D9%83%D9%85%20%D9%81%D9%8A%20EL%20DABAA%20STUDENTS%20HUB%20%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D9%85%D9%86%D8%B5%D8%A9%20%D8%B7%D9%84%D8%A7%D8%A8%20%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B6%D8%A8%D8%B9%D8%A9%20%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل عبر واتساب مع إدارة المنصة"
+    title="تواصل عبر واتساب (01284328461)"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="whatsapp-tooltip">تواصل واتساب</span>
+  </a>
+
+  <!-- ==================== نافذة معاينة ملفات PDF داخل الموقع (PDF PREVIEW MODAL) ==================== -->
+  <div id="pdf-preview-modal" class="modal-overlay hidden">
+    <div class="modal-container pdf-modal-container">
+      <div class="modal-header">
+        <div class="pdf-modal-title-group">
+          <i class="fa-solid fa-file-pdf text-cyan"></i>
+          <div>
+            <h3 id="preview-modal-title">معاينة الملف</h3>
+            <small id="preview-modal-meta" class="text-muted"></small>
+          </div>
+        </div>
+        <div class="modal-header-actions">
+          <button id="preview-modal-download-btn" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-download"></i> تحميل PDF
+          </button>
+          <button class="modal-close-btn" onclick="closePdfPreviewModal()" aria-label="إغلاق">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="pdf-viewer-body" id="pdf-viewer-body">
+        <!-- يتم إدراج iframe المعاينة هنا -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إعدادات ربط قاعدة بيانات Supabase (CLOUD CONFIG MODAL) ==================== -->
+  <div id="cloud-config-modal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-database text-cyan"></i> إعدادات قاعدة البيانات والتخزين السحابي (Supabase)</h3>
+        <button class="modal-close-btn" onclick="closeCloudConfigModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted">
+          لتفعيل التخزين السحابي الحقيقي بحيث تظهر الملفات لجميع الطلاب على الإنترنت، أدخل رابط مشروعك (`Project URL`) ومفتاح (`Anon Public Key`) من حسابك في <strong>Supabase</strong>:
+        </p>
+        <form id="cloud-config-form" onsubmit="saveCloudConfig(event)">
+          <div class="form-group">
+            <label>Supabase Project URL</label>
+            <input type="url" id="config-supabase-url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+          </div>
+          <div class="form-group">
+            <label>Supabase Anon Public Key</label>
+            <input type="text" id="config-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+          </div>
+          <div class="alert-box alert-info">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>مفتاح <code>Anon Key</code> آمن للاستخدام مع سياسات الحماية <code>Row Level Security (RLS)</code>، ولا يتم حفظ أي كلمة مرور للمسؤول في الكود.</span>
+          </div>
+          <div class="modal-footer-btns">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-plug-circle-check"></i> حفظ والاتصال بالسحابة
+            </button>
+            <button type="button" class="btn btn-outline" onclick="disconnectCloudConfig()">
+              العودة للوضع المحلي (IndexedDB)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات الفورية (Toast Notifications) -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- تذييل الموقع (Footer) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-title">EL DABAA STUDENTS HUB</div>
+        <p>المنصة التعليمية الرقمية لطلاب المدرسة الفنية المتقدمة لتكنولوجيا الطاقة النووية بالضبعة.</p>
+      </div>
+      <div class="footer-links">
+        <h4>وصول سريع</h4>
+        <ul>
+          <li><a href="#" onclick="switchView('home'); return false;">الصفحة الرئيسية</a></li>
+          <li><a href="#" onclick="switchView('library'); return false;">مكتبة الملفات</a></li>
+          <li><a href="#" onclick="switchView('about'); return false;">عن المنصة والتواصل</a></li>
+          <li><a href="#" onclick="handleAdminNavClick(); return false;">لوحة تحكم المسؤول</a></li>
+        </ul>
+      </div>
+      <div class="footer-grades">
+        <h4>الصفوف الدراسية</h4>
+        <div class="footer-pills">
+          <span onclick="openGradeFromHome('الصف الأول')">الصف الأول</span>
+          <span onclick="openGradeFromHome('الصف الثاني')">الصف الثاني</span>
+          <span onclick="openGradeFromHome('الصف الثالث')">الصف الثالث</span>
+          <span onclick="openGradeFromHome('الصف الرابع')">الصف الرابع</span>
+          <span onclick="openGradeFromHome('الصف الخامس')">الصف الخامس</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>جميع الحقوق محفوظة &copy; <span id="footer-year"></span> EL DABAA STUDENTS HUB - مدرسة الضبعة النووية</p>
+    </div>
+  </footer>
+
+  <!-- ملف الجافاسكريبت الرئيسي -->
+  <script>/* ==========================================================================
+   EL DABAA STUDENTS HUB - FULL-STACK CORE ENGINE (Supabase + IndexedDB)
+   ========================================================================== */
+
+/**
+ * 1. إعدادات Supabase السحابية
+ * يمكنك وضع بيانات مشروعك هنا مباشرة أو إدخالها من نافذة "إعدادات السحابة" داخل الموقع
+ */
+const DEFAULT_SUPABASE_URL = ""; // مثال: "https://xyzcompany.supabase.co"
+const DEFAULT_SUPABASE_ANON_KEY = ""; // مفتاح anon public من إعدادات API في Supabase
+
+// الحالة العامة للتطبيق
+let supabaseClient = null;
+let isCloudMode = false;
+let currentAdminUser = null;
+let viewHistoryStack = ["home"];
+
+// البيانات المحملة في الذاكرة
+let allFiles = [];
+let allSubjects = [];
+let allAnnouncements = [];
+let allMessages = [];
+
+// ملفات الرفع المؤقتة في نموذج المسؤول
+let selectedPdfFile = null;
+let selectedCoverDataUrl = null;
+
+// الصفوف الدراسية الخمسة المعتمدة في مدرسة الضبعة النووية
+const GRADES_CONFIG = [
+  { name: "الصف الأول", num: "1", desc: "أساسيات العلوم الهندسية، الفيزياء، الرياضيات، واللغة الروسية التمهيدية" },
+  { name: "الصف الثاني", num: "2", desc: "التأسيس الفني التخصصي، الكيمياء، التحول الرقمي، والدوائر الكهربائية" },
+  { name: "الصف الثالث", num: "3", desc: "تكنولوجيا الطاقة النووية، الميكانيكا، الإلكترونيات، والمواد العملية" },
+  { name: "الصف الرابع", num: "4", desc: "أنظمة المفاعلات النووية، الوقاية الإشعاعية، والتدريب الفني المتقدم" },
+  { name: "الصف الخامس", num: "5", desc: "مشروعات التخرج الهندسية، التشغيل النووي، والمراجعات النهائية" }
+];
+
+// المواد الدراسية الافتراضية لمدرسة الضبعة النووية
+const DEFAULT_SUBJECTS = [
+  { id: "sub-1", name: "الرياضيات", icon: "fa-square-root-variable", desc: "الجبر، التفاضل والتكامل، والرياضيات الهندسية" },
+  { id: "sub-2", name: "الفيزياء", icon: "fa-atom", desc: "الفيزياء العامة والفيزياء النووية والإشعاعية" },
+  { id: "sub-3", name: "الكيمياء", icon: "fa-flask-vial", desc: "الكيمياء العامة والكيمياء النووية" },
+  { id: "sub-4", name: "الدراسات الفنية التخصصية", icon: "fa-radiation", desc: "تكنولوجيا الطاقة النووية، الكهرباء، الميكانيكا، والإلكترونيات" },
+  { id: "sub-5", name: "اللغة الروسية", icon: "fa-language", desc: "اللغة الروسية العامة والمصطلحات التقنية النووية" },
+  { id: "sub-6", name: "اللغة الإنجليزية", icon: "fa-earth-americas", desc: "اللغة الإنجليزية والترجمة الهندسية" },
+  { id: "sub-7", name: "اللغة العربية", icon: "fa-book-open", desc: "النحو، البلاغة، والأدب العربي" },
+  { id: "sub-8", name: "التحول الرقمي", icon: "fa-microchip", desc: "علوم الحاسب، البرمجة، وأمن المعلومات" },
+  { id: "sub-9", name: "المواد العملية", icon: "fa-gears", desc: "ورش الكهرباء، الميكانيكا، والقياسات النووية" }
+];
+
+/* ==========================================================================
+   2. محرك قاعدة البيانات المحلية الحقيقية (IndexedDB) لحفظ ملفات PDF الفعلية
+   ========================================================================== */
+const DB_NAME = "ElDabaaHubDB";
+const DB_VERSION = 1;
+let localDb = null;
+
+function initIndexedDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("files")) {
+        db.createObjectStore("files", { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("subjects")) {
+        db.createObjectStore("subjects", { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("announcements")) {
+        db.createObjectStore("announcements", { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("messages")) {
+        db.createObjectStore("messages", { keyPath: "id" });
+      }
+    };
+
+    request.onsuccess = (e) => {
+      localDb = e.target.result;
+      resolve(localDb);
+    };
+
+    request.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function idbGetAll(storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = localDb.transaction(storeName, "readonly");
+    const store = tx.objectStore(storeName);
+    const req = store.getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function idbPut(storeName, item) {
+  return new Promise((resolve, reject) => {
+    const tx = localDb.transaction(storeName, "readwrite");
+    const store = tx.objectStore(storeName);
+    const req = store.put(item);
+    req.onsuccess = () => resolve(item);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function idbDelete(storeName, id) {
+  return new Promise((resolve, reject) => {
+    const tx = localDb.transaction(storeName, "readwrite");
+    const store = tx.objectStore(storeName);
+    const req = store.delete(id);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+/* ==========================================================================
+   3. توليد ملفات PDF تجريبية حقيقية للمعاينة الأولية (قابلة للحذف بزر واحد)
+   ========================================================================== */
+function createValidSamplePdfBlob(titleText, subjectText, gradeText) {
+  const pdfContent = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> >> /MediaBox [0 0 595 842] /Contents 5 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Length 220 >> stream
+BT
+/F1 20 Tf
+70 750 Td
+(EL DABAA NUCLEAR SCHOOL HUB) Tj
+/F1 13 Tf
+0 -40 Td
+(Document Preview - Real PDF Stream) Tj
+0 -30 Td
+(Grade & Subject Archive File) Tj
+0 -30 Td
+(Use Admin Dashboard to upload full Arabic PDFs) Tj
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000229 00000 n 
+0000000297 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+569
+%%EOF`;
+  return new Blob([pdfContent], { type: "application/pdf" });
+}
+
+async function seedInitialLocalDataIfNeeded() {
+  const existingSubjects = await idbGetAll("subjects");
+  if (existingSubjects.length === 0) {
+    for (const sub of DEFAULT_SUBJECTS) {
+      await idbPut("subjects", sub);
+    }
+  }
+
+  const existingFiles = await idbGetAll("files");
+  const hasSeededBefore = localStorage.getItem("eldabaa_initial_seeded");
+
+  if (existingFiles.length === 0 && !hasSeededBefore) {
+    const sampleFiles = [
+      {
+        id: "demo-1",
+        title: "مذكرة أساسيات الفيزياء النووية والوقاية الإشعاعية",
+        description: "شرح تفصيلي لبنية النواة، النشاط الإشعاعي، التفاعلات النووية، ومعايير الأمان في المفاعلات.",
+        grade: "الصف الثالث",
+        subject: "الدراسات الفنية التخصصية",
+        type: "مذكرات",
+        size: "2.4 MB",
+        downloads: 142,
+        featured: true,
+        isDemo: true,
+        created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
+        pdfBlob: createValidSamplePdfBlob("Nuclear Physics", "Specialized", "Grade 3")
+      },
+      {
+        id: "demo-2",
+        title: "كتاب المصطلحات التقنية باللغة الروسية لطلاب الضبعة",
+        description: "القواعد الأساسية للغة الروسية مع قاموس المصطلحات الهندسية والنووية المصور.",
+        grade: "الصف الأول",
+        subject: "اللغة الروسية",
+        type: "كتب",
+        size: "4.1 MB",
+        downloads: 218,
+        featured: true,
+        isDemo: true,
+        created_at: new Date(Date.now() - 86400000 * 5).toISOString(),
+        pdfBlob: createValidSamplePdfBlob("Russian Technical Terms", "Russian", "Grade 1")
+      },
+      {
+        id: "demo-3",
+        title: "نماذج امتحانات الرياضيات التطبيقية والتفاضل (الأعوام السابقة)",
+        description: "تجميع امتحانات الفصل الدراسي الأول والثاني مع نماذج الإجابة النموذجية والخطوات.",
+        grade: "الصف الثاني",
+        subject: "الرياضيات",
+        type: "امتحانات",
+        size: "1.8 MB",
+        downloads: 95,
+        featured: false,
+        isDemo: true,
+        created_at: new Date(Date.now() - 86400000 * 1).toISOString(),
+        pdfBlob: createValidSamplePdfBlob("Math Past Exams", "Math", "Grade 2")
+      },
+      {
+        id: "demo-4",
+        title: "محاضرات أنظمة التبريد والتحكم في مفاعلات VVER-1200",
+        description: "ملف محاضرات هندسية مخصص لطلاب الصف الرابع والخامس حول الدوائر الأولية والثانوية.",
+        grade: "الصف الرابع",
+        subject: "الدراسات الفنية التخصصية",
+        type: "محاضرات",
+        size: "5.6 MB",
+        downloads: 184,
+        featured: true,
+        isDemo: true,
+        created_at: new Date().toISOString(),
+        pdfBlob: createValidSamplePdfBlob("VVER-1200 Lectures", "Nuclear Engineering", "Grade 4")
+      }
+    ];
+
+    for (const f of sampleFiles) {
+      await idbPut("files", f);
+    }
+
+    await idbPut("announcements", {
+      id: "ann-1",
+      text: "مرحبًا بكم في منصة طلاب مدرسة الضبعة النووية! يمكنكم الآن تصفح وتحميل جميع المذكرات والامتحانات مباشرة.",
+      created_at: new Date().toISOString()
+    });
+
+    localStorage.setItem("eldabaa_initial_seeded", "true");
+  }
+}
+
+/* ==========================================================================
+   4. تهيئة الاتصال بـ Supabase أو التبديل التلقائي لـ IndexedDB
+   ========================================================================== */
+async function initDatabaseConnection() {
+  const savedUrl = localStorage.getItem("eldabaa_supabase_url") || DEFAULT_SUPABASE_URL;
+  const savedKey = localStorage.getItem("eldabaa_supabase_key") || DEFAULT_SUPABASE_ANON_KEY;
+
+  const statusText = document.getElementById("db-status-text");
+  const statusBadge = document.getElementById("db-status-badge");
+
+  if (savedUrl && savedKey && window.supabase) {
+    try {
+      supabaseClient = window.supabase.createClient(savedUrl, savedKey);
+      const { error } = await supabaseClient.from("subjects").select("id").limit(1);
+      if (error) throw error;
+
+      isCloudMode = true;
+      statusText.textContent = "سحابة Supabase متصلة";
+      statusBadge.style.borderColor = "#00f5d4";
+
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+      if (sessionData && sessionData.session) {
+        currentAdminUser = sessionData.session.user;
+        updateAdminNavUI();
+      }
+      return;
+    } catch (err) {
+      console.warn("تعذر الاتصال بـ Supabase، جاري استخدام قاعدة البيانات المحلية IndexedDB:", err.message);
+    }
+  }
+
+  // تفعيل الوضع المحلي IndexedDB
+  isCloudMode = false;
+  statusText.textContent = "قاعدة بيانات محلية (IndexedDB)";
+  const localSession = sessionStorage.getItem("eldabaa_local_admin_logged");
+  if (localSession) {
+    currentAdminUser = { email: localSession };
+    updateAdminNavUI();
+  }
+}
+
+/* ==========================================================================
+   5. تحميل البيانات من المصدر النشط (Supabase أو IndexedDB)
+   ========================================================================== */
+async function loadAllPlatformData() {
+  if (isCloudMode && supabaseClient) {
+    const [filesRes, subjectsRes, annRes, msgRes] = await Promise.all([
+      supabaseClient.from("files").select("*").order("created_at", { ascending: false }),
+      supabaseClient.from("subjects").select("*").order("name", { ascending: true }),
+      supabaseClient.from("announcements").select("*").order("created_at", { ascending: false }),
+      supabaseClient.from("messages").select("*").order("created_at", { ascending: false })
+    ]);
+
+    allFiles = filesRes.data || [];
+    allSubjects = subjectsRes.data && subjectsRes.data.length > 0 ? subjectsRes.data : DEFAULT_SUBJECTS;
+    allAnnouncements = annRes.data || [];
+    allMessages = msgRes.data || [];
+  } else {
+    allFiles = await idbGetAll("files");
+    allFiles.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    allSubjects = await idbGetAll("subjects");
+    allAnnouncements = await idbGetAll("announcements");
+    allMessages = await idbGetAll("messages");
+  }
+
+  renderAllViews();
+}
+
+function renderAllViews() {
+  renderAnnouncementsBar();
+  renderStatsBar();
+  renderHomeGrades();
+  renderHomeSubjects();
+  renderHomeFileSections();
+  populateSubjectDropdowns();
+  renderLibraryFiles();
+  renderAdminDashboardData();
+}
+
+/* ==========================================================================
+   6. عرض الصفحة الرئيسية والبطاقات والإحصائيات
+   ========================================================================== */
+function renderAnnouncementsBar() {
+  const bar = document.getElementById("announcements-bar");
+  const ticker = document.getElementById("announcement-ticker");
+
+  if (!allAnnouncements || allAnnouncements.length === 0) {
+    bar.classList.add("hidden");
+    return;
+  }
+
+  bar.classList.remove("hidden");
+  ticker.textContent = allAnnouncements.map((a) => a.text).join("  •  ");
+}
+
+function renderStatsBar() {
+  document.getElementById("stat-total-files").textContent = allFiles.length;
+  document.getElementById("stat-total-subjects").textContent = allSubjects.length;
+  const totalDownloads = allFiles.reduce((acc, item) => acc + (Number(item.downloads) || 0), 0);
+  document.getElementById("stat-total-downloads").textContent = totalDownloads;
+  document.getElementById("admin-files-count").textContent = allFiles.length;
+}
+
+function renderHomeGrades() {
+  const container = document.getElementById("home-grades-grid");
+  container.innerHTML = GRADES_CONFIG.map((g) => {
+    const count = allFiles.filter((f) => f.grade === g.name).length;
+    return `
+      <div class="grade-card" onclick="openGradeFromHome('${g.name}')">
+        <div class="grade-number-badge">${g.num}</div>
+        <h3>${g.name}</h3>
+        <p>${g.desc}</p>
+        <div class="grade-card-footer">
+          <span><i class="fa-solid fa-file-pdf"></i> ${count} ملف متاح</span>
+          <span>تصفح الملفات <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderHomeSubjects() {
+  const container = document.getElementById("home-subjects-grid");
+  container.innerHTML = allSubjects.map((sub) => {
+    const count = allFiles.filter((f) => f.subject === sub.name).length;
+    return `
+      <div class="subject-card" onclick="openSubjectFromHome('${escapeHtml(sub.name)}')">
+        <div class="subject-icon">
+          <i class="fa-solid ${sub.icon || 'fa-atom'}"></i>
+        </div>
+        <div class="subject-info">
+          <h4>${escapeHtml(sub.name)}</h4>
+          <span>${count} ملف دراسي</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderHomeFileSections() {
+  // 1. الملفات المميزة
+  const featuredWrapper = document.getElementById("featured-section-wrapper");
+  const featuredContainer = document.getElementById("home-featured-files");
+  const featuredFiles = allFiles.filter((f) => f.featured).slice(0, 6);
+
+  if (featuredFiles.length === 0) {
+    featuredWrapper.classList.add("hidden");
+  } else {
+    featuredWrapper.classList.remove("hidden");
+    featuredContainer.innerHTML = featuredFiles.map(createFileCardHTML).join("");
+  }
+
+  // 2. أحدث الملفات
+  const latestContainer = document.getElementById("home-latest-files");
+  const latestFiles = [...allFiles]
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+    .slice(0, 6);
+
+  latestContainer.innerHTML = latestFiles.length
+    ? latestFiles.map(createFileCardHTML).join("")
+    : createEmptyStateHTML("لا توجد ملفات مرفوعة حتى الآن. يمكنك إضافة ملفات من لوحة المسؤول.");
+
+  // 3. الأكثر تحميلًا
+  const popularContainer = document.getElementById("home-popular-files");
+  const popularFiles = [...allFiles]
+    .sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0))
+    .slice(0, 6);
+
+  popularContainer.innerHTML = popularFiles.length
+    ? popularFiles.map(createFileCardHTML).join("")
+    : createEmptyStateHTML("لم يتم تسجيل تحميلات بعد.");
+}
+
+function createFileCardHTML(file) {
+  const dateFormatted = formatArabicDate(file.created_at);
+  const coverHTML = file.cover_url
+    ? `<img src="${file.cover_url}" alt="${escapeHtml(file.title)}" />`
+    : `<i class="fa-solid fa-file-pdf"></i><span>PDF</span>`;
+
+  return `
+    <article class="file-card ${file.featured ? 'featured-file' : ''}">
+      <div class="file-card-top">
+        <div class="file-thumb">${coverHTML}</div>
+        <div class="file-head-info">
+          <div class="file-badges">
+            <span class="badge badge-grade">${escapeHtml(file.grade)}</span>
+            <span class="badge badge-subject">${escapeHtml(file.subject)}</span>
+            <span class="badge badge-type">${escapeHtml(file.type)}</span>
+            ${file.featured ? `<span class="badge badge-featured"><i class="fa-solid fa-star"></i> هام</span>` : ""}
+          </div>
+          <h3 class="file-title">${escapeHtml(file.title)}</h3>
+        </div>
+      </div>
+
+      <p class="file-desc">${escapeHtml(file.description || "ملف دراسي بصيغة PDF خاص بطلاب مدرسة الضبعة النووية.")}</p>
+
+      <div class="file-meta-bar">
+        <span><i class="fa-solid fa-hard-drive"></i> ${escapeHtml(file.size || "1.5 MB")}</span>
+        <span><i class="fa-regular fa-calendar"></i> ${dateFormatted}</span>
+        <span><i class="fa-solid fa-download text-cyan"></i> <strong id="dl-count-${file.id}">${file.downloads || 0}</strong> تحميل</span>
+      </div>
+
+      <div class="file-actions">
+        <button class="btn btn-outline btn-sm" onclick="previewPdfFile('${file.id}')">
+          <i class="fa-solid fa-eye"></i> معاينة
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="downloadPdfFile('${file.id}')">
+          <i class="fa-solid fa-cloud-arrow-down"></i> تحميل PDF
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function createEmptyStateHTML(msg) {
+  return `
+    <div class="empty-state-box">
+      <i class="fa-solid fa-folder-open"></i>
+      <h3>لا توجد ملفات مطابقة</h3>
+      <p class="text-muted">${msg}</p>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   7. مكتبة الملفات، الفلترة، البحث الذكي، المعاينة، والتحميل
+   ========================================================================== */
+function populateSubjectDropdowns() {
+  const filterSelect = document.getElementById("filter-subject");
+  const adminFormSelect = document.getElementById("file-subject");
+
+  const currentFilterVal = filterSelect.value;
+  filterSelect.innerHTML = `<option value="all">جميع المواد الدراسية</option>` +
+    allSubjects.map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join("");
+  filterSelect.value = currentFilterVal || "all";
+
+  adminFormSelect.innerHTML = allSubjects
+    .map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`)
+    .join("");
+}
+
+function renderLibraryFiles() {
+  const query = (document.getElementById("library-search").value || "").trim().toLowerCase();
+  const grade = document.getElementById("filter-grade").value;
+  const subject = document.getElementById("filter-subject").value;
+  const type = document.getElementById("filter-type").value;
+  const sort = document.getElementById("filter-sort").value;
+
+  // تحديث أزرار الصفوف السريعة
+  document.querySelectorAll("#library-grade-pills .grade-pill").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.grade === grade);
+  });
+
+  let filtered = allFiles.filter((file) => {
+    const matchQuery = !query ||
+      (file.title && file.title.toLowerCase().includes(query)) ||
+      (file.description && file.description.toLowerCase().includes(query)) ||
+      (file.subject && file.subject.toLowerCase().includes(query)) ||
+      (file.grade && file.grade.toLowerCase().includes(query));
+
+    const matchGrade = grade === "all" || file.grade === grade;
+    const matchSubject = subject === "all" || file.subject === subject;
+    const matchType = type === "all" || file.type === type;
+
+    return matchQuery && matchGrade && matchSubject && matchType;
+  });
+
+  if (sort === "newest") {
+    filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  } else if (sort === "popular") {
+    filtered.sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0));
+  } else if (sort === "featured") {
+    filtered.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+  } else if (sort === "alphabetical") {
+    filtered.sort((a, b) => (a.title || "").localeCompare(b.title || "", "ar"));
+  }
+
+  document.getElementById("library-results-count").textContent =
+    `تم العثور على (${filtered.length}) ملف PDF مطابق لبحثك`;
+
+  const grid = document.getElementById("library-files-grid");
+  grid.innerHTML = filtered.length
+    ? filtered.map(createFileCardHTML).join("")
+    : createEmptyStateHTML("جرّب تغيير كلمات البحث أو اختيار صف دراسي آخر.");
+}
+
+function setGradeFilter(gradeValue) {
+  document.getElementById("filter-grade").value = gradeValue;
+  renderLibraryFiles();
+}
+
+function resetLibraryFilters() {
+  document.getElementById("library-search").value = "";
+  document.getElementById("filter-grade").value = "all";
+  document.getElementById("filter-subject").value = "all";
+  document.getElementById("filter-type").value = "all";
+  document.getElementById("filter-sort").value = "newest";
+  renderLibraryFiles();
+}
+
+function triggerHeroSearch() {
+  const q = document.getElementById("hero-search-input").value;
+  switchView("library");
+  document.getElementById("library-search").value = q;
+  renderLibraryFiles();
+}
+
+function openGradeFromHome(gradeName) {
+  switchView("library");
+  resetLibraryFilters();
+  document.getElementById("filter-grade").value = gradeName;
+  renderLibraryFiles();
+}
+
+function openSubjectFromHome(subjectName) {
+  switchView("library");
+  resetLibraryFilters();
+  document.getElementById("filter-subject").value = subjectName;
+  renderLibraryFiles();
+}
+
+// الحصول على رابط قابل للمعاينة أو التحميل للملف
+function resolveFileUrl(file) {
+  if (file.file_url) {
+    return file.file_url;
+  }
+  if (file.pdfBlob instanceof Blob) {
+    return URL.createObjectURL(file.pdfBlob);
+  }
+  const fallbackBlob = createValidSamplePdfBlob(file.title, file.subject, file.grade);
+  return URL.createObjectURL(fallbackBlob);
+}
+
+function previewPdfFile(fileId) {
+  const file = allFiles.find((f) => f.id === fileId);
+  if (!file) return;
+
+  const url = resolveFileUrl(file);
+  document.getElementById("preview-modal-title").textContent = file.title;
+  document.getElementById("preview-modal-meta").textContent =
+    `${file.grade} • ${file.subject} • ${file.type} (${file.size || ""})`;
+
+  const dlBtn = document.getElementById("preview-modal-download-btn");
+  dlBtn.onclick = () => downloadPdfFile(file.id);
+
+  const viewerBody = document.getElementById("pdf-viewer-body");
+  viewerBody.innerHTML = `<iframe src="${url}" title="${escapeHtml(file.title)}"></iframe>`;
+
+  document.getElementById("pdf-preview-modal").classList.remove("hidden");
+}
+
+function closePdfPreviewModal() {
+  document.getElementById("pdf-preview-modal").classList.add("hidden");
+  document.getElementById("pdf-viewer-body").innerHTML = "";
+}
+
+async function downloadPdfFile(fileId) {
+  const file = allFiles.find((f) => f.id === fileId);
+  if (!file) return;
+
+  const url = resolveFileUrl(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${file.title}.pdf`;
+  link.target = "_blank";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  // زيادة عداد التحميلات
+  file.downloads = (Number(file.downloads) || 0) + 1;
+
+  if (isCloudMode && supabaseClient) {
+    await supabaseClient
+      .from("files")
+      .update({ downloads: file.downloads })
+      .eq("id", file.id);
+  } else {
+    await idbPut("files", file);
+  }
+
+  renderAllViews();
+  showToast(`جاري تحميل: ${file.title}`);
+}
+
+/* ==========================================================================
+   8. نظام حماية وتسجيل دخول المسؤول (بدون كلمات مرور مكشوفة في الكود)
+   ========================================================================== */
+async function sha256Hash(text) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(text);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function handleAdminNavClick() {
+  if (currentAdminUser) {
+    switchView("admin-dashboard");
+  } else {
+    prepareLoginScreen();
+    switchView("admin-login");
+  }
+}
+
+function prepareLoginScreen() {
+  const hintBox = document.getElementById("first-time-setup-hint");
+  const errorBox = document.getElementById("login-error-box");
+  errorBox.classList.add("hidden");
+
+  if (isCloudMode) {
+    hintBox.classList.remove("hidden");
+    hintBox.innerHTML = `<i class="fa-solid fa-cloud"></i> <span>أنت متصل بسحابة <strong>Supabase Auth</strong>. سجل الدخول بحساب المسؤول الذي أنشأته في Supabase.</span>`;
+  } else {
+    const storedAdmin = localStorage.getItem("eldabaa_local_admin_creds");
+    if (!storedAdmin) {
+      hintBox.classList.remove("hidden");
+      hintBox.innerHTML = `<i class="fa-solid fa-key"></i> <span><strong>إعداد حساب المسؤول لأول مرة:</strong> أدخل بريدك الإلكتروني وكلمة المرور التي ترغب في اعتمادها لحماية لوحة التحكم على هذا الجهاز.</span>`;
+    } else {
+      hintBox.classList.add("hidden");
+    }
+  }
+}
+
+async function handleAdminLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById("admin-email").value.trim();
+  const password = document.getElementById("admin-password").value;
+  const errorBox = document.getElementById("login-error-box");
+  const submitBtn = document.getElementById("login-submit-btn");
+
+  errorBox.classList.add("hidden");
+  submitBtn.disabled = true;
+
+  try {
+    if (isCloudMode && supabaseClient) {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw new Error("بيانات الدخول غير صحيحة في Supabase Auth: " + error.message);
+      currentAdminUser = data.user;
+    } else {
+      const hashedInput = await sha256Hash(`${email.toLowerCase()}:${password}`);
+      const savedCreds = localStorage.getItem("eldabaa_local_admin_creds");
+
+      if (!savedCreds) {
+        // إنشاء حساب المسؤول الأول بتشفير SHA-256
+        localStorage.setItem("eldabaa_local_admin_creds", hashedInput);
+        sessionStorage.setItem("eldabaa_local_admin_logged", email);
+        currentAdminUser = { email };
+        showToast("تم إنشاء حساب المسؤول الأول وتشفيره بنجاح!");
+      } else if (savedCreds === hashedInput) {
+        sessionStorage.setItem("eldabaa_local_admin_logged", email);
+        currentAdminUser = { email };
+      } else {
+        throw new Error("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+      }
+    }
+
+    updateAdminNavUI();
+    document.getElementById("admin-login-form").reset();
+    switchView("admin-dashboard");
+    showToast("مرحبًا بك في لوحة تحكم المسؤول");
+  } catch (err) {
+    errorBox.textContent = err.message;
+    errorBox.classList.remove("hidden");
+  } finally {
+    submitBtn.disabled = false;
+  }
+}
+
+async function handleAdminLogout() {
+  if (isCloudMode && supabaseClient) {
+    await supabaseClient.auth.signOut();
+  }
+  sessionStorage.removeItem("eldabaa_local_admin_logged");
+  currentAdminUser = null;
+  updateAdminNavUI();
+  switchView("home");
+  showToast("تم تسجيل الخروج من لوحة التحكم بأمان");
+}
+
+function updateAdminNavUI() {
+  const label = document.getElementById("admin-nav-label");
+  const welcomeEmail = document.getElementById("admin-welcome-email");
+  if (currentAdminUser) {
+    label.textContent = "لوحة التحكم (نشط)";
+    welcomeEmail.textContent = `مسجل الدخول بحساب: ${currentAdminUser.email}`;
+  } else {
+    label.textContent = "لوحة المسؤول";
+  }
+}
+
+/* ==========================================================================
+   9. إدارة ورفع وتعديل وحذف ملفات PDF من لوحة التحكم
+   ========================================================================== */
+function handlePdfFileSelect(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+    showToast("يرجى اختيار ملف بصيغة PDF فقط");
+    return;
+  }
+
+  selectedPdfFile = file;
+  const sizeFormatted = formatFileSize(file.size);
+  document.getElementById("pdf-drop-text").textContent = `تم اختيار: ${file.name}`;
+  document.getElementById("pdf-file-meta").textContent = `الحجم: ${sizeFormatted}`;
+}
+
+function handleCoverFileSelect(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    selectedCoverDataUrl = ev.target.result;
+    document.getElementById("cover-drop-text").textContent = `تم إرفاق الغلاف: ${file.name}`;
+    document.getElementById("cover-file-meta").textContent = formatFileSize(file.size);
+  };
+  reader.readAsDataURL(file);
+}
+
+async function handleFileFormSubmit(e) {
+  e.preventDefault();
+  if (!currentAdminUser) {
+    showToast("غير مصرح لك بتنفيذ هذه العملية — سجّل دخول الأدمن أولًا");
+    return;
+  }
+
+  const editId = document.getElementById("edit-file-id").value;
+  const title = document.getElementById("file-title").value.trim();
+  const grade = document.getElementById("file-grade").value;
+  const subject = document.getElementById("file-subject").value;
+  const type = document.getElementById("file-type").value;
+  const description = document.getElementById("file-description").value.trim();
+  const featured = document.getElementById("file-featured").checked;
+
+  if (!editId && !selectedPdfFile) {
+    showToast("يرجى اختيار ملف PDF من هاتفك أو جهازك أولًا");
+    return;
+  }
+
+  const progressWrapper = document.getElementById("upload-progress-wrapper");
+  const progressFill = document.getElementById("upload-progress-fill");
+  const progressPercent = document.getElementById("upload-progress-percent");
+  const submitBtn = document.getElementById("submit-file-btn");
+
+  progressWrapper.classList.remove("hidden");
+  progressFill.style.width = "35%";
+  progressPercent.textContent = "35%";
+  submitBtn.disabled = true;
+
+  try {
+    const existingFile = editId ? allFiles.find((f) => f.id === editId) : null;
+    let fileSizeStr = existingFile ? existingFile.size : "1.0 MB";
+    if (selectedPdfFile) {
+      fileSizeStr = formatFileSize(selectedPdfFile.size);
+    }
+
+    if (isCloudMode && supabaseClient) {
+      let publicPdfUrl = existingFile ? existingFile.file_url : "";
+
+      if (selectedPdfFile) {
+        const safeFileName = `${Date.now()}_${selectedPdfFile.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+        const { error: uploadErr } = await supabaseClient.storage
+          .from("pdfs")
+          .upload(safeFileName, selectedPdfFile, { upsert: true });
+
+        if (uploadErr) throw uploadErr;
+
+        const { data: pubData } = supabaseClient.storage.from("pdfs").getPublicUrl(safeFileName);
+        publicPdfUrl = pubData.publicUrl;
+      }
+
+      progressFill.style.width = "75%";
+      progressPercent.textContent = "75%";
+
+      const payload = {
+        title,
+        description,
+        grade,
+        subject,
+        type,
+        size: fileSizeStr,
+        featured,
+        file_url: publicPdfUrl,
+        cover_url: selectedCoverDataUrl || (existingFile ? existingFile.cover_url : null)
+      };
+
+      if (editId) {
+        const { error } = await supabaseClient.from("files").update(payload).eq("id", editId);
+        if (error) throw error;
+      } else {
+        payload.downloads = 0;
+        const { error } = await supabaseClient.from("files").insert([payload]);
+        if (error) throw error;
+      }
+    } else {
+      // الحفظ الفعلي في قاعدة البيانات المحلية IndexedDB
+      const record = {
+        id: editId || "file-" + Date.now(),
+        title,
+        description,
+        grade,
+        subject,
+        type,
+        size: fileSizeStr,
+        featured,
+        downloads: existingFile ? existingFile.downloads : 0,
+        created_at: existingFile ? existingFile.created_at : new Date().toISOString(),
+        pdfBlob: selectedPdfFile || (existingFile ? existingFile.pdfBlob : null),
+        cover_url: selectedCoverDataUrl || (existingFile ? existingFile.cover_url : null),
+        isDemo: false
+      };
+
+      await idbPut("files", record);
+    }
+
+    progressFill.style.width = "100%";
+    progressPercent.textContent = "100%";
+
+    await loadAllPlatformData();
+    resetUploadForm();
+    showToast(editId ? "تم تحديث بيانات الملف بنجاح" : "تم رفع الملف وإضافته للمنصة بنجاح!");
+    switchAdminTab("tab-manage-files");
+  } catch (err) {
+    showToast("حدث خطأ أثناء رفع الملف: " + err.message);
+  } finally {
+    submitBtn.disabled = false;
+    setTimeout(() => {
+      progressWrapper.classList.add("hidden");
+      progressFill.style.width = "0%";
+    }, 800);
+  }
+}
+
+function startEditFile(fileId) {
+  if (!currentAdminUser) return;
+  const file = allFiles.find((f) => f.id === fileId);
+  if (!file) return;
+
+  switchAdminTab("tab-upload");
+  document.getElementById("edit-file-id").value = file.id;
+  document.getElementById("file-title").value = file.title;
+  document.getElementById("file-grade").value = file.grade;
+  document.getElementById("file-subject").value = file.subject;
+  document.getElementById("file-type").value = file.type;
+  document.getElementById("file-description").value = file.description || "";
+  document.getElementById("file-featured").checked = Boolean(file.featured);
+
+  document.getElementById("upload-form-title").innerHTML = `<i class="fa-solid fa-pen-to-square"></i> تعديل الملف: ${escapeHtml(file.title)}`;
+  document.getElementById("pdf-drop-text").textContent = "اختر ملف PDF جديد فقط إذا كنت تريد استبدال الملف الحالي";
+  document.getElementById("pdf-req-star").textContent = "(اختياري عند التعديل)";
+  document.getElementById("submit-file-btn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات`;
+  document.getElementById("cancel-edit-btn").classList.remove("hidden");
+}
+
+function resetUploadForm() {
+  document.getElementById("admin-file-form").reset();
+  document.getElementById("edit-file-id").value = "";
+  selectedPdfFile = null;
+  selectedCoverDataUrl = null;
+  document.getElementById("upload-form-title").innerHTML = `<i class="fa-solid fa-file-circle-plus"></i> رفع ملف PDF جديد للمنصة`;
+  document.getElementById("pdf-drop-text").textContent = "اضغط هنا لفتح مدير الملفات واختيار PDF من هاتفك أو جهازك";
+  document.getElementById("pdf-file-meta").textContent = "";
+  document.getElementById("cover-drop-text").textContent = "اضغط لإضافة صورة غلاف مميزة للملف (اختياري)";
+  document.getElementById("cover-file-meta").textContent = "";
+  document.getElementById("pdf-req-star").textContent = "*";
+  document.getElementById("submit-file-btn").innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> رفع وحفظ الملف في المنصة`;
+  document.getElementById("cancel-edit-btn").classList.add("hidden");
+}
+
+async function deleteFileById(fileId) {
+  if (!currentAdminUser) return;
+  if (!confirm("هل أنت متأكد من حذف هذا الملف نهائيًا؟")) return;
+
+  if (isCloudMode && supabaseClient) {
+    await supabaseClient.from("files").delete().eq("id", fileId);
+  } else {
+    await idbDelete("files", fileId);
+  }
+
+  await loadAllPlatformData();
+  showToast("تم حذف الملف بنجاح");
+}
+
+async function toggleFileFeatured(fileId) {
+  if (!currentAdminUser) return;
+  const file = allFiles.find((f) => f.id === fileId);
+  if (!file) return;
+
+  file.featured = !file.featured;
+  if (isCloudMode && supabaseClient) {
+    await supabaseClient.from("files").update({ featured: file.featured }).eq("id", fileId);
+  } else {
+    await idbPut("files", file);
+  }
+
+  await loadAllPlatformData();
+  showToast(file.featured ? "تم تمييز الملف كملف هام" : "تم إزالة التمييز عن الملف");
+}
+
+async function clearDemoFiles() {
+  if (!currentAdminUser) return;
+  const demoFiles = allFiles.filter((f) => f.isDemo || String(f.id).startsWith("demo-"));
+  if (demoFiles.length === 0) {
+    showToast("لا توجد ملفات تجريبية لحذفها");
+    return;
+  }
+
+  if (!confirm(`سيتم حذف (${demoFiles.length}) ملفات تجريبية فقط والاحتفاظ بملفاتك المرفوعة. متابعة؟`)) return;
+
+  for (const df of demoFiles) {
+    if (isCloudMode && supabaseClient) {
+      await supabaseClient.from("files").delete().eq("id", df.id);
+    } else {
+      await idbDelete("files", df.id);
+    }
+  }
+
+  await loadAllPlatformData();
+  showToast("تم حذف البيانات التجريبية بنجاح");
+}
+
+/* ==========================================================================
+   10. إدارة المواد والإعلانات والرسائل في لوحة التحكم
+   ========================================================================== */
+function renderAdminDashboardData() {
+  renderAdminFilesTable();
+  renderAdminSubjectsList();
+  renderAdminAnnouncementsList();
+  renderAdminMessagesList();
+}
+
+function renderAdminFilesTable() {
+  const tbody = document.getElementById("admin-files-tbody");
+  const q = (document.getElementById("admin-search-files").value || "").trim().toLowerCase();
+
+  const filtered = allFiles.filter((f) =>
+    !q ||
+    (f.title && f.title.toLowerCase().includes(q)) ||
+    (f.subject && f.subject.toLowerCase().includes(q)) ||
+    (f.grade && f.grade.toLowerCase().includes(q))
+  );
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">لا توجد ملفات مطابقة</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((file) => `
+    <tr>
+      <td>
+        <strong>${escapeHtml(file.title)}</strong>
+        ${file.isDemo ? `<span class="badge badge-type">تجريبي</span>` : ""}
+      </td>
+      <td>${escapeHtml(file.grade)} <br/><small class="text-cyan">${escapeHtml(file.subject)}</small></td>
+      <td><span class="badge badge-type">${escapeHtml(file.type)}</span></td>
+      <td>${escapeHtml(file.size || "-")}</td>
+      <td><strong class="text-cyan">${file.downloads || 0}</strong></td>
+      <td>
+        <button class="icon-btn" onclick="toggleFileFeatured('${file.id}')" title="تبديل كمميز">
+          <i class="fa-solid fa-star" style="color: ${file.featured ? '#fbbf24' : '#475569'}"></i>
+        </button>
+      </td>
+      <td>
+        <div class="table-actions-btns">
+          <button class="icon-btn" onclick="previewPdfFile('${file.id}')" title="معاينة">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+          <button class="icon-btn" onclick="startEditFile('${file.id}')" title="تعديل أو استبدال الملف">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+          <button class="icon-btn delete-btn" onclick="deleteFileById('${file.id}')" title="حذف">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+async function handleAddSubject(e) {
+  e.preventDefault();
+  if (!currentAdminUser) return;
+  const name = document.getElementById("new-subject-name").value.trim();
+  const icon = document.getElementById("new-subject-icon").value;
+  const desc = document.getElementById("new-subject-desc").value.trim();
+
+  if (!name) return;
+
+  const newSub = { id: "sub-" + Date.now(), name, icon, desc };
+
+  if (isCloudMode && supabaseClient) {
+    const { error } = await supabaseClient.from("subjects").insert([{ name, icon, desc }]);
+    if (error) {
+      showToast("خطأ في إضافة المادة: " + error.message);
+      return;
+    }
+  } else {
+    await idbPut("subjects", newSub);
+  }
+
+  document.getElementById("add-subject-form").reset();
+  await loadAllPlatformData();
+  showToast(`تمت إضافة مادة "${name}" بنجاح`);
+}
+
+async function deleteSubjectById(subId) {
+  if (!currentAdminUser) return;
+  if (!confirm("هل تريد حذف هذا القسم؟")) return;
+  if (isCloudMode && supabaseClient) {
+    await supabaseClient.from("subjects").delete().eq("id", subId);
+  } else {
+    await idbDelete("subjects", subId);
+  }
+  await loadAllPlatformData();
+  showToast("تم حذف المادة");
+}
+
+function renderAdminSubjectsList() {
+  const container = document.getElementById("admin-subjects-list");
+  container.innerHTML = allSubjects.map((s) => `
+    <div class="admin-list-item">
+      <div>
+        <i class="fa-solid ${s.icon || 'fa-atom'} text-cyan"></i>
+        <strong> ${escapeHtml(s.name)}</strong>
+        <p class="text-muted">${escapeHtml(s.desc || "")}</p>
+      </div>
+      <button class="icon-btn delete-btn" onclick="deleteSubjectById('${s.id}')">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+  `).join("");
+}
+
+async function handleAddAnnouncement(e) {
+  e.preventDefault();
+  if (!currentAdminUser) return;
+  const text = document.getElementById("announcement-text").value.trim();
+  if (!text) return;
+
+  const newAnn = { id: "ann-" + Date.now(), text, created_at: new Date().toISOString() };
+
+  if (isCloudMode && supabaseClient) {
+    await supabaseClient.from("announcements").insert([{ text }]);
+  } else {
+    await idbPut("announcements", newAnn);
+  }
+
+  document.getElementById("add-announcement-form").reset();
+  await loadAllPlatformData();
+  showToast("تم نشر الإعلان في الشريط العلوي للطلاب");
+}
+
+async function deleteAnnouncementById(annId) {
+  if (!currentAdminUser) return;
+  if (isCloudMode && supabaseClient) {
+    await supabaseClient.from("announcements").delete().eq("id", annId);
+  } else {
+    await idbDelete("announcements", annId);
+  }
+  await loadAllPlatformData();
+  showToast("تم حذف الإعلان");
+}
+
+function renderAdminAnnouncementsList() {
+  const container = document.getElementById("admin-announcements-list");
+  if (allAnnouncements.length === 0) {
+    container.innerHTML = `<p class="text-muted">لا توجد إعلانات نشطة حاليًا.</p>`;
+    return;
+  }
+  container.innerHTML = allAnnouncements.map((a) => `
+    <div class="admin-list-item">
+      <span>${escapeHtml(a.text)}</span>
+      <button class="icon-btn delete-btn" onclick="deleteAnnouncementById('${a.id}')">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+  `).join("");
+}
+
+async function handleContactSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById("contact-name").value.trim();
+  const grade = document.getElementById("contact-grade").value;
+  const message = document.getElementById("contact-message").value.trim();
+
+  const msgObj = {
+    id: "msg-" + Date.now(),
+    name,
+    grade,
+    message,
+    created_at: new Date().toISOString()
+  };
+
+  if (isCloudMode && supabaseClient) {
+    await supabaseClient.from("messages").insert([{ name, grade, message }]);
+  } else {
+    await idbPut("messages", msgObj);
+  }
+
+  document.getElementById("contact-form").reset();
+  await loadAllPlatformData();
+  showToast("تم إرسال رسالتك إلى إدارة المنصة بنجاح!");
+}
+
+function renderAdminMessagesList() {
+  const container = document.getElementById("admin-messages-list");
+  if (!allMessages || allMessages.length === 0) {
+    container.innerHTML = `<p class="text-muted">لا توجد رسائل واردة من الطلاب حتى الآن.</p>`;
+    return;
+  }
+  container.innerHTML = allMessages.map((m) => `
+    <div class="admin-list-item">
+      <div>
+        <strong>${escapeHtml(m.name)}</strong> <span class="badge badge-grade">${escapeHtml(m.grade)}</span>
+        <p>${escapeHtml(m.message)}</p>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ==========================================================================
+   11. نظام توليد وتحميل وطباعة QR Code للرابط الحقيقي للمنصة
+   ========================================================================== */
+function initQRCodeStation() {
+  const urlInput = document.getElementById("qr-url-input");
+  const warningBox = document.getElementById("qr-localhost-warning");
+
+  const currentOrigin = window.location.href.split("#")[0];
+  const isLocal =
+    window.location.protocol === "file:" ||
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
+  const savedProdUrl = localStorage.getItem("eldabaa_production_url");
+
+  if (isLocal) {
+    warningBox.classList.remove("hidden");
+    urlInput.value = savedProdUrl || "";
+  } else {
+    warningBox.classList.add("hidden");
+    urlInput.value = savedProdUrl || currentOrigin;
+  }
+
+  generatePlatformQR();
+}
+
+function generatePlatformQR() {
+  const urlInput = document.getElementById("qr-url-input");
+  const qrBox = document.getElementById("qrcode-canvas-box");
+  const urlDisplay = document.getElementById("qr-displayed-url");
+
+  let targetUrl = urlInput.value.trim();
+  if (targetUrl) {
+    localStorage.setItem("eldabaa_production_url", targetUrl);
+  } else {
+    targetUrl = "https://eldabaa-students-hub.netlify.app";
+  }
+
+  qrBox.innerHTML = "";
+  urlDisplay.textContent = targetUrl;
+
+  if (window.QRCode) {
+    new QRCode(qrBox, {
+      text: targetUrl,
+      width: 210,
+      height: 210,
+      colorDark: "#050914",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+}
+
+function downloadQRCodeAsPNG() {
+  const qrBox = document.getElementById("qrcode-canvas-box");
+  const canvas = qrBox.querySelector("canvas");
+  const img = qrBox.querySelector("img");
+
+  let dataUrl = "";
+  if (canvas) {
+    dataUrl = canvas.toDataURL("image/png");
+  } else if (img && img.src) {
+    dataUrl = img.src;
+  }
+
+  if (!dataUrl) {
+    showToast("يرجى توليد رمز الـ QR أولًا");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = dataUrl;
+  link.download = "EL-DABAA-STUDENTS-HUB-QR.png";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast("تم تحميل رمز QR بصيغة PNG بنجاح");
+}
+
+function printQRCodePoster() {
+  const printContents = document.getElementById("qr-printable-area").outerHTML;
+  const win = window.open("", "_blank", "width=700,height=700");
+  win.document.write(`
+    <html dir="rtl" lang="ar">
+      <head>
+        <title>ملصق QR Code - EL DABAA STUDENTS HUB</title>
+        <style>
+          body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 95vh; text-align: center; }
+          .qr-poster-card { border: 3px solid #0066ff; border-radius: 18px; padding: 35px; max-width: 420px; }
+          .qr-poster-header strong { font-size: 24px; display: block; margin-bottom: 6px; }
+          .qr-poster-header span { font-size: 16px; color: #0066ff; }
+          .qrcode-canvas-box { margin: 25px auto; display: flex; justify-content: center; }
+        </style>
+      </head>
+      <body>${printContents}</body>
+    </html>
+  `);
+  win.document.close();
+  win.focus();
+  setTimeout(() => win.print(), 400);
+}
+
+async function sharePlatformLink() {
+  const targetUrl = document.getElementById("qr-url-input").value.trim() || window.location.href;
+  if (navigator.share) {
+    await navigator.share({
+      title: "EL DABAA STUDENTS HUB",
+      text: "منصة طلاب مدرسة الضبعة النووية لتحميل الكتب والمذكرات والامتحانات PDF",
+      url: targetUrl
+    });
+  } else {
+    await navigator.clipboard.writeText(targetUrl);
+    showToast("تم نسخ رابط المنصة إلى الحافظة!");
+  }
+}
+
+/* ==========================================================================
+   12. إعدادات السحابة، التنقل، سهم الرجوع، والأدوات المساعدة
+   ========================================================================== */
+function openCloudConfigModal() {
+  document.getElementById("config-supabase-url").value =
+    localStorage.getItem("eldabaa_supabase_url") || DEFAULT_SUPABASE_URL;
+  document.getElementById("config-supabase-key").value =
+    localStorage.getItem("eldabaa_supabase_key") || DEFAULT_SUPABASE_ANON_KEY;
+  document.getElementById("cloud-config-modal").classList.remove("hidden");
+}
+
+function closeCloudConfigModal() {
+  document.getElementById("cloud-config-modal").classList.add("hidden");
+}
+
+async function saveCloudConfig(e) {
+  e.preventDefault();
+  const url = document.getElementById("config-supabase-url").value.trim();
+  const key = document.getElementById("config-supabase-key").value.trim();
+
+  if (!url || !key) {
+    showToast("يرجى إدخال الرابط والمفتاح معًا");
+    return;
+  }
+
+  localStorage.setItem("eldabaa_supabase_url", url);
+  localStorage.setItem("eldabaa_supabase_key", key);
+  closeCloudConfigModal();
+  await initDatabaseConnection();
+  await loadAllPlatformData();
+  showToast(isCloudMode ? "تم الاتصال بسحابة Supabase بنجاح!" : "تعذر الاتصال، تأكد من الرابط والمفتاح وإنشاء الجداول");
+}
+
+async function disconnectCloudConfig() {
+  localStorage.removeItem("eldabaa_supabase_url");
+  localStorage.removeItem("eldabaa_supabase_key");
+  closeCloudConfigModal();
+  await initDatabaseConnection();
+  await loadAllPlatformData();
+  showToast("تم التبديل إلى قاعدة البيانات المحلية IndexedDB");
+}
+
+function switchView(viewName, recordHistory = true) {
+  const validTarget = document.getElementById(`view-${viewName}`) ? viewName : "404";
+  const currentActive = viewHistoryStack[viewHistoryStack.length - 1];
+
+  if (recordHistory && validTarget !== currentActive) {
+    viewHistoryStack.push(validTarget);
+  }
+
+  document.querySelectorAll(".view-section").forEach((sec) => sec.classList.remove("active"));
+  const target = document.getElementById(`view-${validTarget}`);
+  target.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === validTarget || (validTarget.startsWith("admin") && btn.dataset.view === "admin"));
+  });
+
+  document.getElementById("nav-links").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (validTarget === "admin-dashboard") {
+    initQRCodeStation();
+  }
+}
+
+function goBackView() {
+  if (viewHistoryStack.length > 1) {
+    viewHistoryStack.pop();
+    const previousView = viewHistoryStack[viewHistoryStack.length - 1] || "home";
+    switchView(previousView, false);
+  } else {
+    switchView("home", false);
+  }
+}
+
+function switchAdminTab(tabId) {
+  document.querySelectorAll(".admin-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === tabId);
+  });
+  document.querySelectorAll(".admin-tab-content").forEach((content) => {
+    content.classList.toggle("active", content.id === tabId);
+  });
+  if (tabId === "tab-qrcode") {
+    initQRCodeStation();
+  }
+}
+
+function togglePasswordVisibility(inputId) {
+  const input = document.getElementById(inputId);
+  input.type = input.type === "password" ? "text" : "password";
+}
+
+function formatFileSize(bytes) {
+  if (!bytes || bytes === 0) return "0 KB";
+  const mb = bytes / (1024 * 1024);
+  if (mb >= 1) return mb.toFixed(2) + " MB";
+  return (bytes / 1024).toFixed(1) + " KB";
+}
+
+function formatArabicDate(isoStr) {
+  if (!isoStr) return "حديثًا";
+  try {
+    return new Date(isoStr).toLocaleDateString("ar-EG", {
+      year: "numeric",
+      month: "short",
+      day: "numeric"
+    });
+  } catch {
+    return "حديثًا";
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function showToast(message) {
+  const container = document.getElementById("toast-container");
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = `<i class="fa-solid fa-circle-check text-cyan"></i> <span>${escapeHtml(message)}</span>`;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+/* ==========================================================================
+   13. نقطة بدء تشغيل التطبيق (Application Bootstrap)
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", async () => {
+  document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+  // قائمة الموبايل
+  document.getElementById("mobile-menu-toggle").addEventListener("click", () => {
+    document.getElementById("nav-links").classList.toggle("open");
+  });
+
+  // البحث عند الضغط على Enter في الرئيسية
+  document.getElementById("hero-search-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") triggerHeroSearch();
+  });
+
+  // تهيئة IndexedDB والبيانات الأولية ثم فحص اتصال Supabase
+  await initIndexedDB();
+  await seedInitialLocalDataIfNeeded();
+  await initDatabaseConnection();
+  await loadAllPlatformData();
+});
+</script>
+</body>
+</html>
