@@ -26,10 +26,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <!-- ملف التصميم الأساسي -->
-  <link rel="stylesheet" href="style.css" />
-</head>
-<style>
-    /* ==========================================================================
+  <style>/* ==========================================================================
    EL DABAA STUDENTS HUB - FUTURISTIC NUCLEAR THEME STYLESHEET
    Colors: Dark Navy (#050a18, #0b132b), Electric Blue (#0066ff, #00a8ff), Cyan (#00f5d4)
    Direction: RTL (Arabic)
@@ -1821,8 +1818,8 @@ body {
     font-size: 0.82rem;
   }
 }
-
 </style>
+</head>
 <body>
 
   <!-- الخلفية النووية التفاعلية -->
@@ -2738,7 +2735,8 @@ body {
   </footer>
 
   <!-- ملف الجافاسكريبت الرئيسي -->
-  <script>/* ==========================================================================
+  <script>
+      /* ==========================================================================
    EL DABAA STUDENTS HUB - FULL-STACK CORE ENGINE (Supabase + IndexedDB)
    ========================================================================== */
 
@@ -2746,11 +2744,7 @@ body {
  * 1. إعدادات Supabase السحابية
  * يمكنك وضع بيانات مشروعك هنا مباشرة أو إدخالها من نافذة "إعدادات السحابة" داخل الموقع
  */
-const DEFAULT_SUPABASE_URL = "const DEFAULT_SUPABASE_URL = "";
-const DEFAULT_SUPABASE_ANON_KEY = "const DEFAULT_SUPABASE_URL = "https://xxxxx.supabase.co";
-const DEFAULT_SUPABASE_ANON_KEY = "eyJhbGciOi...";
-";
-"; // مثال: "https://xyzcompany.supabase.co"
+const DEFAULT_SUPABASE_URL = ""; // مثال: "https://xyzcompany.supabase.co"
 const DEFAULT_SUPABASE_ANON_KEY = ""; // مفتاح anon public من إعدادات API في Supabase
 
 // الحالة العامة للتطبيق
@@ -4178,6 +4172,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   await initDatabaseConnection();
   await loadAllPlatformData();
 });
-</script>
+
+  </script>
 </body>
 </html>
